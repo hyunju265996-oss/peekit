@@ -6,4 +6,4 @@
 - 웹 미리보기: https://hyunju265996-oss.github.io/peekit/preview.html
 - 원본 코드와 릴리스: https://github.com/forethinkfi/HK06_mikangscone
 
-다운로드 버튼을 누르면 GTM(GTM-53NJBRMB)에 `peekit_download` 이벤트(os, kind, version)가 전송돼요.
+다운로드 버튼을 누르면 GTM(GTM-53NJBRMB, GTM-NPK9BWRK)에 `peekit_download` 이벤트(os, kind, version)가 전송돼요.
