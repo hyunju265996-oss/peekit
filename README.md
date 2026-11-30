@@ -6,4 +6,4 @@
 - 웹 미리보기: https://hyunju265996-oss.github.io/peekit/preview.html
 - 원본 코드와 릴리스: https://github.com/forethinkfi/HK06_mikangscone
 
-GTM(GTM-53NJBRMB) 웹 컨테이너만 설치돼 있어요. GA4(G-XZ4T3N56WM) 연결과 다운로드 이벤트 전송은 GTM 관리 화면에서 설정해요. 다운로드 버튼을 누르면 dataLayer에 `peekit_download` 이벤트(os, kind, version)가 들어가요.
+GTM(GTM-T6H3QJKZ) 웹 컨테이너만 설치돼 있어요. GA4(G-XZ4T3N56WM) 연결과 다운로드 이벤트 전송은 GTM 관리 화면에서 설정해요. 다운로드 버튼을 누르면 dataLayer에 `peekit_download` 이벤트(os, kind, version)가 들어가요.
