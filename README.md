@@ -1,7 +1,9 @@
-# PeeKit 웹 미리보기
+# PeeKit 다운로드
 
-설치 없이 브라우저에서 써보는 PeeKit 미리보기예요.
+바탕화면 가장자리에 책갈피처럼 붙는 메모지 + AI 비서 캐릭터, PeeKit 다운로드 페이지예요.
 
-👉 https://hyunju265996-oss.github.io/peekit/
+- 다운로드: https://hyunju265996-oss.github.io/peekit/
+- 웹 미리보기: https://hyunju265996-oss.github.io/peekit/preview.html
+- 원본 코드와 릴리스: https://github.com/forethinkfi/HK06_mikangscone
 
-원본 코드: https://github.com/forethinkfi/HK06_mikangscone (`npm run build:web`으로 만든 `web/index.html`)
+다운로드 버튼을 누르면 GTM(GTM-53NJBRMB)에 `peekit_download` 이벤트(os, kind, version)가 전송돼요.
