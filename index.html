@@ -6,99 +6,444 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T6H3QJKZ');</script>
 <!-- End Google Tag Manager -->
-<title>PeeKit 다운로드</title>
-<meta name="description" content="바탕화면 가장자리에 책갈피처럼 붙는 메모지와 AI 비서 캐릭터, PeeKit을 내려받으세요.">
+<title>PeeKit · 바탕화면 책갈피 메모</title>
+<meta name="description" content="날짜만 적으면 펫 비서가 챙겨 주는 바탕화면 책갈피 메모, PeeKit. 캐릭터 소개, 기능 체험, Windows·Mac 다운로드.">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
-:root{--bg:#fcf8ee;--card:#fff;--ink:#3a3430;--soft:#7d746a;--line:rgba(58,52,48,.14);--accent:#6f8f6a;--accent-ink:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#1f1d1b;--card:#2a2826;--ink:#f1ece4;--soft:#b3aaa0;--line:rgba(241,236,228,.16);--accent:#8fb08a;--accent-ink:#1f1d1b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6}
-main{max-width:760px;margin:0 auto;padding:56px 16px 64px}
-header{text-align:center}
-header img{width:112px;height:112px}
-h1{font-size:2.2rem;margin:12px 0 4px}
-.lead{color:var(--soft);margin:0 0 8px}
-.ver{display:inline-block;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 12px;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:36px 0 20px}
-.dl{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s}
+/* IDEA 바탕화면 가장자리에 붙은 종이 책갈피와 펫.
+   PICTURE 첫 화면 오른쪽의 미니 바탕화면이 그대로 체험 튜토리얼이다. */
+:root{--bg:#fbf6ea;--paper:#fffdf7;--ink:#33302b;--soft:#776f63;--line:#e6dcc8;--sage:#5f8a5a;--sage-bg:#e5efdf;--cherry:#d6493f;--sun:#f3c64f;--wall1:#c9dcef;--wall2:#f3e0d6;--shadow:0 14px 34px rgba(70,52,30,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b18;--paper:#26241f;--ink:#f1ebdf;--soft:#b4ab9c;--line:#3b382f;--sage:#93bf8c;--sage-bg:#26331f;--wall1:#2d3a4a;--wall2:#3b2f2a;--shadow:0 14px 34px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.disp{font-family:Jua,Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1.5px solid var(--ink);background:var(--paper);text-decoration:none;font-weight:700;line-height:1.2}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.small{padding:8px 12px;border-radius:10px;font-size:14px}
+/* 상단 */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;text-decoration:none}
+.logo img{width:34px;height:34px}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.nav nav a:hover{background:var(--sage-bg)}
+@media (max-width:720px){.nav nav a:not(.dl-link){display:none}}
+/* 첫 화면 */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.15;margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--sage)}
+.lead{font-size:18px;color:var(--soft);margin:0 0 24px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.meta{margin-top:16px;font-size:14px;color:var(--soft)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:24px}}
+/* 체험 데스크톱 */
+.demo{position:relative}
+.desk{position:relative;height:460px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--wall1),var(--wall2));box-shadow:var(--shadow);border:1px solid var(--line);user-select:none}
+.desk .win{position:absolute;left:5%;top:9%;width:52%;height:62%;border-radius:10px;background:rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(40,40,60,.12)}
+.desk .win::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.75)}
+.desk .win i{position:absolute;left:8%;height:8px;border-radius:4px;background:rgba(60,60,80,.13)}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.pet{position:absolute;right:0;bottom:44px;width:92px;border:0;padding:0;background:none;transition:transform .2s}
+.pet img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.pet:hover{transform:translateX(-4px)}
+.pet.otter{width:84px;right:8px}
+.bubble{position:absolute;right:104px;bottom:120px;max-width:min(260px,60%);padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;color:var(--ink)}
+.bubble.on{opacity:1;transform:none}
+.shelf{position:absolute;right:0;top:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}
+.shelf.open{transform:none}
+.tab{display:block;min-width:42px;max-width:150px;padding:10px 10px 10px 14px;border-radius:12px 0 0 12px;border:0;background:var(--tc,#fff3c6);color:#3a3430;font-weight:700;font-size:13px;text-align:left;box-shadow:-3px 3px 8px rgba(0,0,0,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.new{background:var(--ink);color:var(--bg);font-size:18px;line-height:1;padding:8px 12px}
+.tab.fresh{animation:pop .5s}
+@keyframes pop{0%{transform:translateX(30px)}60%{transform:translateX(-6px)}100%{transform:none}}
+.note{position:absolute;right:120px;top:26px;width:min(300px,calc(100% - 140px));border-radius:16px;background:#fffaf0;color:#3a3430;box-shadow:var(--shadow);display:none;flex-direction:column;overflow:visible}
+.note.open{display:flex}
+.note header{display:flex;align-items:center;gap:8px;padding:10px 12px 0;font-size:13px;color:#8b8170}
+.note textarea{border:0;background:transparent;resize:none;height:118px;padding:8px 14px;font:16px/1.55 Pretendard,sans-serif;color:#33302b;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px;min-height:0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#e5efdf;color:#365a32;font-size:13px;font-weight:600}
+.note footer{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-top:1px dashed #e8dcc4;margin-top:8px}
+.note footer .btn{border-color:#3a3430;color:#3a3430;background:#fffdf7}
+.note footer .btn.primary{background:#3a3430;color:#fffaf0}
+.stickers{position:absolute;inset:0;pointer-events:none}
+.stk{position:absolute;font-size:34px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.pal{position:absolute;left:8px;bottom:calc(100% + 6px);display:none;gap:4px;padding:8px;border-radius:12px;background:#fffdf7;box-shadow:var(--shadow);z-index:3}
+.pal.open{display:flex}
+.pal button{border:0;background:none;font-size:26px;padding:2px 4px;border-radius:8px}
+.pal button:hover{background:#f1e8d6}
+.hint{animation:hint 1.2s ease-in-out infinite;box-shadow:0 0 0 3px var(--sun)!important;border-radius:12px}
+@keyframes hint{50%{box-shadow:0 0 0 7px rgba(243,198,79,.35)!important}}
+.pet.hint{border-radius:50% 0 0 50%}
+/* 체험 진행 */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 8px;padding:0;list-style:none}
+.steps li{padding:8px 6px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12.5px;line-height:1.35;text-align:center;color:var(--soft)}
+.steps li b{display:block;font-size:12px}
+.steps li.now{border-color:var(--ink);color:var(--ink);font-weight:700}
+.steps li.done{background:var(--sage-bg);border-color:transparent;color:var(--sage)}
+.guide{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.guide p{margin:0;flex:1 1 240px;font-size:15px}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--soft)}
+.picker button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:var(--paper);padding:0;overflow:hidden}
+.picker button img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.picker button[aria-pressed="true"]{border-color:var(--ink)}
+@media (max-width:600px){.note.open~.bubble{display:none}.desk{height:420px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.note{right:96px;width:calc(100% - 108px)}.pet{width:76px}.bubble{right:84px}.desk .win{width:70%}}
+/* 공통 섹션 */
+section.band{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.band h2{font-size:clamp(28px,3.4vw,40px);line-height:1.2;margin:0 0 8px}
+.band .sub{color:var(--soft);margin:0 0 32px;font-size:17px}
+/* 기능 */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feat{padding:22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.feat .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.feat h3{margin:0 0 6px;font-size:19px}
+.feat p{margin:0;color:var(--soft);font-size:15px}
+.feat code{font-size:.92em;background:var(--sage-bg);color:var(--sage);padding:1px 6px;border-radius:6px}
+@media (max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+/* 캐릭터 */
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.char{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.char::before{content:"";position:absolute;left:0;top:0;bottom:0;width:126px;background:var(--cc);opacity:.35}
+.char img{position:relative;width:110px;height:140px;object-fit:contain;object-position:left center}
+.char h3{margin:0;font-size:24px;line-height:1.2}
+.char .role{display:inline-block;margin:6px 0 8px;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sage-bg);color:var(--sage)}
+.char p{margin:0 0 6px;font-size:14.5px;color:var(--soft)}
+.char q{display:block;margin:8px 0 12px;font-size:14.5px;color:var(--ink);quotes:none;padding-left:10px;border-left:3px solid var(--cc)}
+@media (max-width:1000px){.chars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.chars{grid-template-columns:minmax(0,1fr)}}
+/* 다운로드 */
+.dls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dl{display:block;padding:18px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);text-decoration:none;transition:transform .15s}
 .dl:hover{transform:translateY(-2px)}
-.dl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dl.main{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.dl strong{display:block;font-size:1.1rem}
-.dl span{font-size:.9rem;opacity:.8}
-.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:.93rem}
-.note h2{font-size:1rem;margin:0 0 6px}
-.note p{margin:4px 0}
-a{color:var(--accent)}
-footer{text-align:center;color:var(--soft);font-size:.85rem;margin-top:32px}
-@media (prefers-reduced-motion:reduce){.dl{transition:none}.dl:hover{transform:none}}
+.dl strong{display:block;font-size:17px}
+.dl span{font-size:14px;color:var(--soft)}
+.dl.rec{border-color:var(--ink);box-shadow:var(--shadow)}
+.dl.rec::after{content:"내 컴퓨터에 맞아요";display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sun);color:#3a3430}
+@media (max-width:900px){.dls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.dls{grid-template-columns:minmax(0,1fr)}}
+.install{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.install div{padding:16px 18px;border-radius:14px;border:1px dashed var(--line);font-size:14.5px}
+.install b{display:block;margin-bottom:4px}
+@media (max-width:800px){.install{grid-template-columns:minmax(0,1fr)}}
+/* FAQ */
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0;color:var(--soft)}
+footer.site{padding:32px 0 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6H3QJKZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<main>
-  <header>
-    <img src="icon.png" alt="PeeKit 아이콘">
-    <h1>PeeKit</h1>
-    <p class="lead">바탕화면 가장자리에 책갈피처럼 붙는 메모지 + AI 비서 캐릭터</p>
-    <span class="ver">버전 0.3.3 · Windows · macOS</span>
-  </header>
 
-  <div class="grid">
-    <a class="dl main" data-os="windows" data-kind="setup" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-windows-setup.exe">
-      <strong>Windows 설치 파일</strong><span>처음 설치하거나 계속 쓸 때 (권장)</span>
-    </a>
-    <a class="dl" data-os="windows" data-kind="portable" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-Windows.exe">
-      <strong>Windows 포터블</strong><span>설치 없이 바로 실행</span>
-    </a>
-    <a class="dl" data-os="mac" data-kind="arm64" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-mac-arm64.dmg">
-      <strong>Mac · Apple Silicon</strong><span>M1, M2 등 M 시리즈 칩</span>
-    </a>
-    <a class="dl" data-os="mac" data-kind="x64" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-mac-x64.dmg">
-      <strong>Mac · Intel</strong><span>Intel 프로세서 Mac</span>
-    </a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo disp" href="#top"><img src="icon.png" alt="">PeeKit</a>
+    <nav aria-label="페이지 안내">
+      <a href="#features">기능</a>
+      <a href="#characters">캐릭터</a>
+      <a href="#try">체험하기</a>
+      <a class="dl-link" href="#download">다운로드</a>
+    </nav>
   </div>
+</header>
 
-  <section class="note">
-    <h2>설치 안내</h2>
-    <p><b>Mac 종류 확인:</b> 왼쪽 위 Apple(사과) 메뉴 → 이 Mac에 관하여에서 <b>칩</b>에 Apple M이 보이면 Apple Silicon, <b>프로세서</b>에 Intel이 보이면 Intel용이에요.</p>
-    <p><b>Mac 첫 실행이 막히면:</b> Apple 공증 전 빌드라서 그래요. <a href="https://support.apple.com/ko-kr/102445" target="_blank" rel="noopener">Apple의 앱 열기 안내</a>를 따라 열어주세요.</p>
-    <p><b>Windows 경고가 뜨면:</b> “추가 정보 → 실행”을 누르면 돼요.</p>
-    <p>설치 없이 먼저 보고 싶다면 <a href="preview.html" data-track="preview_open">웹 미리보기</a>로 써볼 수 있어요.</p>
+<main id="top">
+  <section class="hero" id="try">
+    <div class="wrap">
+      <div>
+        <h1 class="disp">날짜만 적으면<br><em>펫 비서</em>가 챙겨요</h1>
+        <p class="lead">바탕화면 책갈피 메모 PeeKit은 화면 가장자리에 책갈피처럼 붙어 있다가 필요할 때 펼쳐지는 메모 앱이에요. “내일 오후 3시 회의”라고 쓰면 알람이 잡히고, 귀여운 펫이 때맞춰 알려줘요.</p>
+        <div class="cta">
+          <a class="btn primary" href="#download" id="heroDl">무료로 다운로드</a>
+          <a class="btn" href="#demo" id="heroTry">설치 없이 체험하기</a>
+        </div>
+        <p class="meta">버전 0.3.3 · Windows · macOS · 메모는 내 컴퓨터에만 저장돼요</p>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="desk" id="desk" aria-label="PeeKit 체험용 바탕화면">
+          <div class="win" aria-hidden="true"><i style="top:40px;width:60%"></i><i style="top:60px;width:75%"></i><i style="top:80px;width:50%"></i><i style="top:110px;width:68%"></i></div>
+          <div class="shelf" id="shelf">
+            <button class="tab new" id="newBtn" type="button" aria-label="새 메모">+</button>
+            <button class="tab" type="button" style="--tc:#cfe3c9" data-sample="장보기: 우유, 달걀, 사과">장보기</button>
+            <button class="tab" type="button" style="--tc:#f4d2c5" data-sample="이번 주 운동 3번 하기">운동 목표</button>
+          </div>
+          <div class="note" id="note" role="dialog" aria-label="메모">
+            <header><span>새 메모</span><span style="margin-left:auto" id="noteHint">Ctrl/⌘+Enter로 접기</span></header>
+            <textarea id="noteText" aria-label="메모 내용" placeholder="여기에 메모를 적어 보세요"></textarea>
+            <div class="chips" id="chips" aria-live="polite"></div>
+            <div class="stickers" id="stickers" aria-hidden="true"></div>
+            <footer>
+              <div class="pal" id="pal" role="menu" aria-label="스티커">
+                <button type="button" role="menuitem" aria-label="별">⭐</button><button type="button" role="menuitem" aria-label="하트">💗</button><button type="button" role="menuitem" aria-label="네잎클로버">🍀</button><button type="button" role="menuitem" aria-label="리본">🎀</button><button type="button" role="menuitem" aria-label="귤">🍊</button>
+              </div>
+              <button class="btn small" id="stkBtn" type="button" aria-haspopup="menu">스티커</button>
+              <button class="btn small" id="exBtn" type="button">날짜 예시 넣기</button>
+              <button class="btn small primary" id="foldBtn" type="button" style="margin-left:auto">접기</button>
+            </footer>
+          </div>
+          <div class="bubble" id="bubble" role="status"></div>
+          <button class="pet" id="pet" type="button" aria-label="펫을 눌러 책갈피 열기"><img id="petImg" src="assets/chars/memoring.webp" alt=""></button>
+          <div class="taskbar" aria-hidden="true"></div>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <div class="guide"><p id="guideText"></p><button class="btn small" type="button" id="resetBtn">처음부터</button></div>
+        <div class="picker" id="picker"><span>캐릭터 바꾸기</span></div>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    <a href="https://github.com/hyunju265996-oss/peekit/releases" target="_blank" rel="noopener">모든 버전 보기</a> · mikangscone
-  </footer>
+  <section class="band" id="features">
+    <div class="wrap">
+      <h2 class="disp">작업 화면은 가리지 않고, 필요할 때만 펼쳐요</h2>
+      <p class="sub">평소에는 화면 끝에 얇은 책갈피만 보여요. 쓰고, 접고, 다시 꺼내는 흐름이 종이 메모처럼 가벼워요.</p>
+      <div class="feats">
+        <article class="feat"><div class="ico" style="background:#fff3c6">🔖</div><h3>책갈피 메모</h3><p>펫을 우클릭하면 책갈피가 펼쳐져요. <code>업무</code> <code>생활</code>처럼 섹션으로 모이고, 화면 끝에 마우스를 대면 최근 메모가 살짝 나와요.</p></article>
+        <article class="feat"><div class="ico" style="background:#e5efdf">⏰</div><h3>날짜를 쓰면 알람</h3><p>“내일 12시까지 회의자료 제출”처럼 쓰고 접으면 날짜와 시간을 알아서 찾아 알람을 맞추고, 마감은 미리 알려줘요.</p></article>
+        <article class="feat"><div class="ico" style="background:#f8dfe4">🐾</div><h3>움직이는 펫 비서</h3><p>바닥을 걸어 다니다 일정이 가까워지면 말풍선으로 알려줘요. 아침에는 오늘 일정과 날씨를 브리핑해요.</p></article>
+        <article class="feat"><div class="ico" style="background:#d6e6f7">🗂️</div><h3>전체보기와 AI 정리</h3><p>주간 달력, 메모 검색, 고정 메모를 한 위젯에서 봐요. AI 정리로 키워드와 요점, 일정을 뽑아요.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="characters">
+    <div class="wrap">
+      <h2 class="disp">함께할 펫 비서를 골라요</h2>
+      <p class="sub">캐릭터를 고르면 펫, 말투, 메모지 테마가 함께 바뀌어요. 내 사진으로 나만의 캐릭터도 만들 수 있어요.</p>
+      <div class="chars" id="charList"></div>
+    </div>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <h2 class="disp">내 컴퓨터에 맞는 파일 받기</h2>
+      <p class="sub">무료예요. 설치 파일을 받아 실행하면 바로 책갈피와 펫이 나타나요.</p>
+      <div class="dls">
+        <a class="dl" data-os="windows" data-kind="setup" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-windows-setup.exe"><strong>Windows 설치 파일</strong><span>처음 설치하거나 계속 쓸 때 (권장)</span></a>
+        <a class="dl" data-os="windows" data-kind="portable" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-Windows.exe"><strong>Windows 포터블</strong><span>설치 없이 바로 실행</span></a>
+        <a class="dl" data-os="mac" data-kind="arm64" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-mac-arm64.dmg"><strong>Mac · Apple Silicon</strong><span>M1, M2 등 M 시리즈 칩</span></a>
+        <a class="dl" data-os="mac" data-kind="x64" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-mac-x64.dmg"><strong>Mac · Intel</strong><span>Intel 프로세서 Mac</span></a>
+      </div>
+      <div class="install">
+        <div><b>Mac 종류 확인</b>왼쪽 위 Apple 메뉴 → 이 Mac에 관하여에서 칩에 Apple M이 보이면 Apple Silicon, 프로세서에 Intel이 보이면 Intel용이에요.</div>
+        <div><b>Mac 첫 실행이 막히면</b>Apple 공증 전 빌드라서 그래요. <a href="https://support.apple.com/ko-kr/102445" target="_blank" rel="noopener">Apple의 앱 열기 안내</a>를 따라 열어 주세요.</div>
+        <div><b>Windows 경고가 뜨면</b>“Windows의 PC 보호” 창에서 추가 정보 → 실행을 누르면 돼요.</div>
+      </div>
+      <p class="meta">설치 전에 실제 앱 화면을 써 보고 싶다면 <a href="preview.html" data-track="preview_open">전체 웹 미리보기</a>를 열어 보세요. · <a href="https://github.com/hyunju265996-oss/peekit/releases" target="_blank" rel="noopener">모든 버전 보기</a></p>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <h2 class="disp">자주 묻는 질문</h2>
+      <details><summary>무료인가요?</summary><p>네, 메모·알람·펫·캐릭터 기능은 무료예요. 종이 스킨과 사진으로 움직이는 펫 만들기는 Pro 미리보기로 준비 중이에요.</p></details>
+      <details><summary>메모는 어디에 저장되나요?</summary><p>내 컴퓨터에만 저장돼요. 설정 → 데이터 폴더 열기에서 확인할 수 있어요. AI 정리는 Claude 키를 넣었을 때 동작하고, 없으면 앱에 들어 있는 규칙 기반 정리를 써요.</p></details>
+      <details><summary>AI 키가 없어도 알람이 잡히나요?</summary><p>네. 앱에 들어 있는 한국어 날짜 인식으로 “내일 3시”, “다음주 월요일 오전 10시”, “30분 뒤” 같은 표현을 찾아요. 위 체험에서 쓰는 것도 같은 인식기예요.</p></details>
+      <details><summary>작업 중에 화면을 가리지 않나요?</summary><p>평소에는 화면 끝의 책갈피와 펫만 보이고, 그 밖의 곳을 누르면 아래 창이 그대로 클릭돼요. 펫은 숨길 수도 있어요.</p></details>
+      <details><summary>사용 통계를 보내나요?</summary><p>설정에서 사용 통계 공유를 켠 경우에만 익명 이벤트를 보내요. 메모 내용·제목·사진은 보내지 않아요.</p></details>
+    </div>
+  </section>
 </main>
+
+<footer class="site">
+  <div class="wrap"><span>PeeKit · mikangscone</span><a href="https://github.com/forethinkfi/HK06_mikangscone" target="_blank" rel="noopener">소스 코드</a><a href="https://github.com/hyunju265996-oss/peekit/releases" target="_blank" rel="noopener">릴리스</a></div>
+</footer>
+
+<script src="assets/parse.js"></script>
 <script>
-// 클릭을 GTM으로 보낸다. 다운로드 버튼은 'peekit_download'(os, kind, version),
-// 웹 미리보기 링크는 'preview_open'으로 따로 보내서 다운로드 수에 섞이지 않게 한다.
-function trackThenGo(a, data) {
-  a.addEventListener('click', function (e) {
-    window.dataLayer = window.dataLayer || [];
-    // 새 탭·창으로 여는 클릭은 페이지가 그대로 남으니 바로 보낸다
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || !window.google_tag_manager) {
-      window.dataLayer.push(data());
-      return;
+{
+  const $ = (s) => document.querySelector(s);
+  const push = (data) => { window.dataLayer = window.dataLayer || []; window.dataLayer.push(data); };
+
+  /* ── 캐릭터 ── */
+  const CH = [
+    { id: 'memoring', name: '메모링', role: '기본', color: '#f6d7a8', desc: '함께 기록하는 작은 메모 패드', voice: '친근한 존댓말, 문장 끝은 느낌표!', trick: '더블클릭하면 체크 표시를 써요.',
+      hello: '안녕하세요! 저를 누르면 책갈피가 열려요!', say: (w, t) => `${w} "${t}", 제가 꼭 알려드릴게요!` },
+    { id: 'cat', name: '까망이', role: '모노 스케치', color: '#c9c4d6', desc: '노란 눈의 검은 고양이', voice: '귀찮은 척, 챙길 건 챙기는 짧은 반말', trick: '더블클릭하면 커서를 사냥해요.',
+      hello: '눌러. 책갈피 열어 줄게.', say: (w, t) => `${w} "${t}". 알려줄게.` },
+    { id: 'octopus', name: '문어', role: '파스텔', color: '#f6b6bd', desc: '말랑말랑 분홍 문어 비서', voice: '짧고 다정한 존댓말', trick: '커서를 대고 기다리면 하이파이브해요.',
+      hello: '저를 눌러 주세요. 책갈피를 꺼내 드릴게요.', say: (w, t) => `${w} "${t}", 살짝 알려드릴게요.` },
+    { id: 'teddy', name: '곰돌이', role: '빈티지 크래프트', color: '#e2c3a0', desc: '보송한 빈티지 집사 곰', voice: '주인님을 부르는 차분하고 정중한 말투', trick: '쉬는 곰돌이 곁에 머물면 차를 권해요.',
+      hello: '주인님, 저를 누르시면 책갈피를 펼쳐 드립니다.', say: (w, t) => `주인님, ${w} "${t}" 일정을 챙겨 두겠습니다.` },
+    { id: 'dino', name: '공룡', role: '블록 장난감', color: '#bfe0a6', desc: '쥐라기에서 온 초록 블록 공룡', voice: '“자네”, “~구먼” 하는 잔소리꾼', trick: '더블클릭하면 불을 뿜어요.',
+      hello: '자네, 나를 눌러 보게. 책갈피를 열어 주겠구먼.', say: (w, t) => `"${t}", ${w}일세. 늦지 말게, 내가 알려주겠구먼.` },
+    { id: 'otter', name: '해달', role: '산호빛 물가', color: '#bcd8ef', desc: '조약돌을 아끼는 하늘빛 해달', voice: '잠깐 갸웃하는 느긋한 “~다요” 말투', trick: '조약돌을 꼭 쥐고 메모를 챙겨요.',
+      hello: '나를 누르면 책갈피가 열린다요.', say: (w, t) => `${w} "${t}", 알려준다요~` },
+  ];
+  let char = CH[0];
+
+  const list = $('#charList');
+  for (const c of CH) {
+    const card = document.createElement('article');
+    card.className = 'char'; card.style.setProperty('--cc', c.color);
+    card.innerHTML = `<img src="assets/chars/${c.id}.webp" alt="" loading="lazy" width="110" height="140"><div><h3 class="disp"></h3><span class="role"></span><p class="desc"></p><q></q><p class="trick"></p><button class="btn small" type="button">이 캐릭터로 체험하기</button></div>`;
+    card.querySelector('h3').textContent = c.name;
+    card.querySelector('.role').textContent = c.role + ' 테마';
+    card.querySelector('.desc').textContent = c.desc + ' · ' + c.voice;
+    card.querySelector('q').textContent = c.hello;
+    card.querySelector('.trick').textContent = c.trick;
+    card.querySelector('button').addEventListener('click', () => { setChar(c, true); $('#demo').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    list.append(card);
+  }
+  const picker = $('#picker');
+  for (const c of CH) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', c.name); b.title = c.name; b.dataset.id = c.id;
+    b.innerHTML = `<img src="assets/chars/${c.id}.webp" alt="">`;
+    b.addEventListener('click', () => setChar(c, true));
+    picker.append(b);
+  }
+
+  /* ── 체험 튜토리얼 ── */
+  const STEPS = [
+    { id: 'open', label: '책갈피 열기', tip: () => `오른쪽 아래 ${char.name}을(를) 눌러 책갈피를 열어 보세요.`, target: '#pet' },
+    { id: 'write', label: '메모 쓰기', tip: () => '맨 위 + 를 눌러 새 메모를 열고 아무 말이나 적어 보세요.', target: '#newBtn' },
+    { id: 'alarm', label: '날짜로 알람', tip: () => '메모에 “내일 오후 3시 팀 회의”처럼 날짜와 시간을 넣어 보세요. 바로 알람이 잡혀요. (날짜 예시 넣기 버튼도 있어요)', target: '#noteText' },
+    { id: 'sticker', label: '스티커 붙이기', tip: () => '스티커 버튼을 눌러 하나 골라 붙여 보세요.', target: '#stkBtn' },
+    { id: 'fold', label: '책갈피로 접기', tip: () => '접기를 누르면 메모가 책갈피 탭이 되고, 펫이 알람을 알려줘요.', target: '#foldBtn' },
+    { id: 'character', label: '캐릭터 바꾸기', tip: () => '아래에서 다른 캐릭터를 골라 보세요. 펫과 말투가 바뀌어요.', target: '#picker' },
+  ];
+  const done = new Set();
+  let started = false, events = [], bubbleT = 0;
+
+  function say(text, ms = 4500) {
+    const b = $('#bubble'); b.textContent = text; b.classList.add('on');
+    clearTimeout(bubbleT); bubbleT = setTimeout(() => b.classList.remove('on'), ms);
+  }
+  function mark(id) {
+    if (done.has(id)) return;
+    if (!started) { started = true; push({ event: 'web_tutorial_start' }); }
+    done.add(id);
+    push({ event: 'web_tutorial_step', step: id, step_index: STEPS.findIndex((s) => s.id === id) + 1 });
+    if (done.size === STEPS.length) push({ event: 'web_tutorial_complete' });
+    render();
+  }
+  function render() {
+    const current = STEPS.find((s) => !done.has(s.id));
+    const ol = $('#steps'); ol.innerHTML = '';
+    STEPS.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.className = done.has(s.id) ? 'done' : s === current ? 'now' : '';
+      const b = document.createElement('b'); b.textContent = done.has(s.id) ? '✓' : String(i + 1);
+      li.append(b, s.label);
+      ol.append(li);
+    });
+    document.querySelectorAll('.hint').forEach((el) => el.classList.remove('hint'));
+    if (current) {
+      $('#guideText').textContent = current.tip();
+      const t = $(current.target);
+      if (t && (current.id !== 'write' || $('#shelf').classList.contains('open'))) t.classList.add('hint');
+    } else {
+      $('#guideText').textContent = '체험 완료! 실제 앱에서도 같은 흐름으로 쓸 수 있어요. 아래에서 내 컴퓨터용 파일을 받아 보세요.';
     }
-    // GTM 태그가 GA4로 보낼 시간을 준 뒤 이동한다 (바로 이동하면 기록이 빠질 수 있음)
-    e.preventDefault();
-    var done = false;
-    function go() { if (!done) { done = true; window.location.href = a.href; } }
-    window.dataLayer.push(Object.assign(data(), { eventCallback: go, eventTimeout: 1500 }));
-    setTimeout(go, 2000);
+  }
+  function setChar(c, user) {
+    const changed = c !== char;
+    char = c;
+    const pet = $('#pet');
+    $('#petImg').src = `assets/chars/${c.id}.webp`;
+    pet.classList.toggle('otter', c.id === 'otter');
+    pet.setAttribute('aria-label', `${c.name}을(를) 눌러 책갈피 열기`);
+    picker.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === c.id)));
+    if (user) { say(c.hello); push({ event: 'character_select', character: c.id }); if (changed) mark('character'); }
+    render();
+  }
+
+  const note = $('#note'), text = $('#noteText'), chips = $('#chips'), stickers = $('#stickers');
+  $('#pet').addEventListener('click', () => {
+    const open = $('#shelf').classList.toggle('open');
+    if (open) { mark('open'); say(done.has('write') ? '메모 탭을 누르면 다시 열려요.' : '+ 를 눌러 새 메모를 써 보세요.'); }
   });
+  function openNote(sample) {
+    note.classList.add('open'); text.value = sample || ''; stickers.innerHTML = ''; updateChips(); text.focus();
+    $('#pal').classList.remove('open');
+  }
+  $('#newBtn').addEventListener('click', () => openNote(''));
+  $('#shelf').addEventListener('click', (e) => { const t = e.target.closest('.tab[data-sample]'); if (t) openNote(t.dataset.sample); });
+  function updateChips() {
+    const P = window.MemoParse;
+    events = P ? P.parseEvents(text.value, new Date()) : [];
+    chips.innerHTML = '';
+    for (const ev of events.slice(0, 3)) {
+      const c = document.createElement('span'); c.className = 'chip';
+      c.textContent = `🔔 ${P.fmtWhen(ev.at)} ${ev.title}${ev.deadline ? ' · 마감' : ''}`;
+      chips.append(c);
+    }
+  }
+  text.addEventListener('input', () => {
+    updateChips();
+    if (text.value.trim().length >= 2) mark('write');
+    if (events.length) mark('alarm');
+  });
+  text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); fold(); } });
+  $('#exBtn').addEventListener('click', () => {
+    text.value = (text.value.trim() ? text.value.trim() + '\n' : '') + '내일 오후 3시 팀 회의';
+    text.dispatchEvent(new Event('input')); text.focus();
+  });
+  $('#stkBtn').addEventListener('click', () => $('#pal').classList.toggle('open'));
+  $('#pal').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = document.createElement('span'); s.className = 'stk'; s.textContent = b.textContent;
+    s.style.left = (55 + Math.random() * 30) + '%'; s.style.top = (8 + Math.random() * 30) + '%';
+    s.style.transform = `rotate(${Math.round(Math.random() * 30 - 15)}deg)`;
+    stickers.append(s); $('#pal').classList.remove('open'); mark('sticker');
+  });
+  function fold() {
+    const body = text.value.trim();
+    if (!body) { note.classList.remove('open'); return; }
+    const title = (events[0]?.title || body.split('\n')[0]).slice(0, 12);
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.className = 'tab fresh'; tab.style.setProperty('--tc', '#fff3c6');
+    tab.dataset.sample = body; tab.textContent = title;
+    $('#newBtn').after(tab);
+    note.classList.remove('open'); $('#shelf').classList.add('open');
+    say(events.length ? char.say(window.MemoParse.fmtWhen(events[0].at), events[0].title) : `"${title}" 메모를 책갈피에 접어 뒀어요.`, 6000);
+    mark('fold');
+  }
+  $('#foldBtn').addEventListener('click', fold);
+  $('#resetBtn').addEventListener('click', () => {
+    done.clear(); started = false; note.classList.remove('open'); $('#shelf').classList.remove('open');
+    document.querySelectorAll('#shelf .tab.fresh').forEach((t) => t.remove());
+    char = null; setChar(CH[0], false); say(CH[0].hello);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#pal').classList.remove('open'); });
+  $('#noteHint').textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘+Enter로 접기' : 'Ctrl+Enter로 접기';
+  char = null; setChar(CH[0], false);
+  setTimeout(() => say(char.hello), 900);
+
+  /* ── 다운로드: 내 OS 표시와 클릭 기록 ── */
+  const ua = navigator.userAgent;
+  const myOs = /Windows/.test(ua) ? 'windows' : /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : '';
+  if (myOs === 'windows') $('.dl[data-kind="setup"]').classList.add('rec');
+  if (myOs === 'mac') document.querySelectorAll('.dl[data-os="mac"]').forEach((a) => a.classList.add('rec'));
+  if (myOs) $('#heroDl').textContent = (myOs === 'mac' ? 'Mac' : 'Windows') + '용 무료 다운로드';
+
+  // GTM 태그가 GA4로 보낼 시간을 준 뒤 이동한다 (바로 이동하면 기록이 빠질 수 있음)
+  function trackThenGo(a, data) {
+    a.addEventListener('click', (e) => {
+      window.dataLayer = window.dataLayer || [];
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || !window.google_tag_manager) { window.dataLayer.push(data()); return; }
+      e.preventDefault();
+      let gone = false;
+      const go = () => { if (!gone) { gone = true; window.location.href = a.href; } };
+      window.dataLayer.push(Object.assign(data(), { eventCallback: go, eventTimeout: 1500 }));
+      setTimeout(go, 2000);
+    });
+  }
+  document.querySelectorAll('[data-os]').forEach((a) => trackThenGo(a, () => ({ event: 'peekit_download', os: a.dataset.os, kind: a.dataset.kind, version: '0.3.3' })));
+  document.querySelectorAll('[data-track="preview_open"]').forEach((a) => trackThenGo(a, () => ({ event: 'preview_open' })));
 }
-document.querySelectorAll('[data-os]').forEach(function (a) {
-  trackThenGo(a, function () { return { event: 'peekit_download', os: a.dataset.os, kind: a.dataset.kind, version: '0.3.3' }; });
-});
-document.querySelectorAll('[data-track="preview_open"]').forEach(function (a) {
-  trackThenGo(a, function () { return { event: 'preview_open' }; });
-});
 </script>
 </body>
 </html>
