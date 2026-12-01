@@ -10,7 +10,7 @@
 <meta name="description" content="날짜만 적으면 펫 비서가 챙겨 주는 바탕화면 책갈피 메모, PeeKit. 캐릭터 소개, 기능 체험, Windows·Mac 다운로드.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
 /* IDEA 바탕화면 가장자리에 붙은 종이 책갈피와 펫.
@@ -46,33 +46,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .meta{margin-top:16px;font-size:14px;color:var(--soft)}
 @media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:24px}}
 /* 체험 데스크톱 */
-.demo{position:relative}
-.desk{position:relative;height:460px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--wall1),var(--wall2));box-shadow:var(--shadow);border:1px solid var(--line);user-select:none}
+.demo{position:relative;--w1:var(--wall1);--w2:var(--wall2);--np:#fffaf0;--ni:#3a3430;--t1:#fff3c6;--t2:#cfe3c9;--t3:#f4d2c5;--acc:#3a3430;--accbg:#e5efdf;--accink:#365a32;--nf:Pretendard,sans-serif;--tr:12px}
+.demo .desk,.demo .note,.demo .tab,.demo .chip,.demo .steps li{transition:background .35s,color .35s,border-radius .35s}
+.desk{position:relative;height:460px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,var(--w1),var(--w2));box-shadow:var(--shadow);border:1px solid var(--line);user-select:none;touch-action:pan-y}
 .desk .win{position:absolute;left:5%;top:9%;width:52%;height:62%;border-radius:10px;background:rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(40,40,60,.12)}
 .desk .win::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.75)}
 .desk .win i{position:absolute;left:8%;height:8px;border-radius:4px;background:rgba(60,60,80,.13)}
 .taskbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
-.pet{position:absolute;right:0;bottom:44px;width:92px;border:0;padding:0;background:none;transition:transform .2s}
-.pet img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
-.pet:hover{transform:translateX(-4px)}
-.pet.otter{width:84px;right:8px}
-.bubble{position:absolute;right:104px;bottom:120px;max-width:min(260px,60%);padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;color:var(--ink)}
+.pet{position:absolute;left:0;top:0;width:96px;height:96px;border:0;padding:0;background:none;cursor:grab;touch-action:none;z-index:4;border-radius:24px}
+.pet.dragging{cursor:grabbing;z-index:6}
+.sprite{display:block;width:96px;height:96px;background-repeat:no-repeat;background-size:auto 96px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2));pointer-events:none}
+.pet.still .sprite{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.fx{position:absolute;font-size:28px;pointer-events:none;z-index:7;animation:fx 1s ease-out forwards}
+@keyframes fx{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
+.bubble{position:absolute;left:0;top:0;z-index:5;max-width:min(240px,62%);padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;color:var(--ink)}
 .bubble.on{opacity:1;transform:none}
 .shelf{position:absolute;right:0;top:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}
 .shelf.open{transform:none}
-.tab{display:block;min-width:42px;max-width:150px;padding:10px 10px 10px 14px;border-radius:12px 0 0 12px;border:0;background:var(--tc,#fff3c6);color:#3a3430;font-weight:700;font-size:13px;text-align:left;box-shadow:-3px 3px 8px rgba(0,0,0,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tab.new{background:var(--ink);color:var(--bg);font-size:18px;line-height:1;padding:8px 12px}
+.tab{display:block;min-width:42px;max-width:150px;padding:10px 10px 10px 14px;border-radius:var(--tr) 0 0 var(--tr);border:0;background:var(--tc,var(--t1));color:var(--ni);font-weight:700;font-size:13px;text-align:left;box-shadow:-3px 3px 8px rgba(0,0,0,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.new{background:var(--acc);color:#fff;font-size:18px;line-height:1;padding:8px 12px}
 .tab.fresh{animation:pop .5s}
 @keyframes pop{0%{transform:translateX(30px)}60%{transform:translateX(-6px)}100%{transform:none}}
-.note{position:absolute;right:120px;top:26px;width:min(300px,calc(100% - 140px));border-radius:16px;background:#fffaf0;color:#3a3430;box-shadow:var(--shadow);display:none;flex-direction:column;overflow:visible}
+.note{position:absolute;right:120px;top:26px;width:min(300px,calc(100% - 140px));border-radius:calc(var(--tr) + 4px);background:var(--np);color:var(--ni);box-shadow:var(--shadow);display:none;flex-direction:column;overflow:visible}
 .note.open{display:flex}
 .note header{display:flex;align-items:center;gap:8px;padding:10px 12px 0;font-size:13px;color:#8b8170}
-.note textarea{border:0;background:transparent;resize:none;height:118px;padding:8px 14px;font:16px/1.55 Pretendard,sans-serif;color:#33302b;outline:none}
+.note textarea{border:0;background:transparent;resize:none;height:118px;padding:8px 14px;font:17px/1.55 var(--nf);color:var(--ni);outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px;min-height:0}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#e5efdf;color:#365a32;font-size:13px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accbg);color:var(--accink);font-size:13px;font-weight:600}
 .note footer{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-top:1px dashed #e8dcc4;margin-top:8px}
-.note footer .btn{border-color:#3a3430;color:#3a3430;background:#fffdf7}
-.note footer .btn.primary{background:#3a3430;color:#fffaf0}
+.note footer .btn{border-color:var(--ni);color:var(--ni);background:transparent}
+.note footer .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
 .stickers{position:absolute;inset:0;pointer-events:none}
 .stk{position:absolute;font-size:34px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 .pal{position:absolute;left:8px;bottom:calc(100% + 6px);display:none;gap:4px;padding:8px;border-radius:12px;background:#fffdf7;box-shadow:var(--shadow);z-index:3}
@@ -81,20 +85,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pal button:hover{background:#f1e8d6}
 .hint{animation:hint 1.2s ease-in-out infinite;box-shadow:0 0 0 3px var(--sun)!important;border-radius:12px}
 @keyframes hint{50%{box-shadow:0 0 0 7px rgba(243,198,79,.35)!important}}
-.pet.hint{border-radius:50% 0 0 50%}
+.pet.hint{border-radius:24px}
 /* 체험 진행 */
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 8px;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 8px;padding:0;list-style:none}
 .steps li{padding:8px 6px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12.5px;line-height:1.35;text-align:center;color:var(--soft)}
 .steps li b{display:block;font-size:12px}
 .steps li.now{border-color:var(--ink);color:var(--ink);font-weight:700}
-.steps li.done{background:var(--sage-bg);border-color:transparent;color:var(--sage)}
+.steps li.done{background:var(--accbg);border-color:transparent;color:var(--accink)}
 .guide{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
 .guide p{margin:0;flex:1 1 240px;font-size:15px}
 .picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--soft)}
 .picker button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:var(--paper);padding:0;overflow:hidden}
 .picker button img{width:100%;height:100%;object-fit:cover;object-position:left top}
-.picker button[aria-pressed="true"]{border-color:var(--ink)}
-@media (max-width:600px){.note.open~.bubble{display:none}.desk{height:420px}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.note{right:96px;width:calc(100% - 108px)}.pet{width:76px}.bubble{right:84px}.desk .win{width:70%}}
+.picker button[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--accbg)}
+.theme-name{margin-left:auto;font-size:13px;font-weight:700;color:var(--accink);background:var(--accbg);padding:3px 10px;border-radius:999px}
+@media (max-width:600px){.note.open~.bubble{display:none}.desk{height:420px}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.note{right:96px;width:calc(100% - 108px)}.desk .win{width:70%}}
 /* 공통 섹션 */
 section.band{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
 .band h2{font-size:clamp(28px,3.4vw,40px);line-height:1.2;margin:0 0 8px}
@@ -194,12 +199,12 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
             </footer>
           </div>
           <div class="bubble" id="bubble" role="status"></div>
-          <button class="pet" id="pet" type="button" aria-label="펫을 눌러 책갈피 열기"><img id="petImg" src="assets/chars/memoring.webp" alt=""></button>
+          <button class="pet still" id="pet" type="button" aria-label="펫: 누르면 책갈피 열기, 잡아서 끌어 옮기기, 두 번 누르면 반응"><span class="sprite" id="sprite"></span></button>
           <div class="taskbar" aria-hidden="true"></div>
         </div>
         <ol class="steps" id="steps"></ol>
         <div class="guide"><p id="guideText"></p><button class="btn small" type="button" id="resetBtn">처음부터</button></div>
-        <div class="picker" id="picker"><span>캐릭터 바꾸기</span></div>
+        <div class="picker" id="picker"><span>캐릭터 바꾸기</span><span class="theme-name" id="themeName"></span></div>
       </div>
     </div>
   </section>
@@ -264,6 +269,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
 <script>
 {
   const $ = (s) => document.querySelector(s);
+  // 받침에 따라 을/를을 고른다 (메모링을, 문어를)
+  const eul = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c % 28 ? '을' : '를'); };
   const push = (data) => { window.dataLayer = window.dataLayer || []; window.dataLayer.push(data); };
 
   /* ── 캐릭터 ── */
@@ -281,6 +288,25 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
     { id: 'otter', name: '해달', role: '산호빛 물가', color: '#bcd8ef', desc: '조약돌을 아끼는 하늘빛 해달', voice: '잠깐 갸웃하는 느긋한 “~다요” 말투', trick: '조약돌을 꼭 쥐고 메모를 챙겨요.',
       hello: '나를 누르면 책갈피가 열린다요.', say: (w, t) => `${w} "${t}", 알려준다요~` },
   ];
+  // 캐릭터를 고르면 앱처럼 테마가 함께 바뀐다 (색은 앱의 src/themes/*/theme.css에서 가져옴)
+  const THEME = {
+    memoring: { name: '기본', w1: '#f4f4f5', w2: '#fef3c7', np: '#ffffff', ni: '#18181b', t: ['#fef3c7', '#e4e4e7', '#f4f4f5'], acc: '#18181b', accbg: '#fef3c7', accink: '#7a5a00', nf: 'Pretendard,sans-serif', tr: '12px' },
+    cat: { name: '모노 스케치', w1: '#f7f6f2', w2: '#d6d4cc', np: '#ffffff', ni: '#1c1c1c', t: ['#f3e58a', '#eeede8', '#e6e4dd'], acc: '#1c1c1c', accbg: '#eeede8', accink: '#1c1c1c', nf: 'Pretendard,sans-serif', tr: '4px' },
+    octopus: { name: '파스텔', w1: '#dcebf8', w2: '#f9dde3', np: '#f9f6fb', ni: '#4a4458', t: ['#f9dde3', '#e3dbf4', '#d8eee4'], acc: '#7a68b5', accbg: '#f0ebfb', accink: '#5b4b99', nf: 'Gaegu,cursive', tr: '18px' },
+    teddy: { name: '빈티지 크래프트', w1: '#dbe0c7', w2: '#e9d6a9', np: '#f9f0dd', ni: '#3e3427', t: ['#e9d6a9', '#dbe0c7', '#e1c2ab'], acc: '#5d6b4d', accbg: '#dbe0c7', accink: '#3f4a33', nf: "'Gowun Dodum',serif", tr: '6px' },
+    dino: { name: '블록 장난감', w1: '#81cff8', w2: '#a3dc57', np: '#fffdfa', ni: '#222819', t: ['#ffd247', '#ff963e', '#f9a3db'], acc: '#316622', accbg: '#daefa9', accink: '#316622', nf: 'Jua,sans-serif', tr: '2px' },
+    otter: { name: '산호빛 물가', w1: '#deeff6', w2: '#ffc6ad', np: '#f8fcff', ni: '#294855', t: ['#badbec', '#cce7e8', '#f4d2c5'], acc: '#386983', accbg: '#deeff6', accink: '#294855', nf: 'Pretendard,sans-serif', tr: '14px' },
+  };
+  // 앱 펫 스프라이트: [프레임 수, 초당 프레임]
+  const SPRITE = {"memoring": {"idle": [1, 5], "dragged": [1, 5], "react": [1, 2]}, "cat": {"idle": [6, 5], "dragged": [8, 14], "react": [4, 10]}, "octopus": {"idle": [8, 5], "dragged": [10, 12], "react": [4, 10]}, "teddy": {"idle": [1, 5], "dragged": [10, 11], "react": [4, 10]}, "dino": {"idle": [4, 4], "dragged": [8, 10], "react": [4, 9]}, "otter": {"idle": [1, 5], "dragged": [4, 6], "react": [3, 5]}};
+  const LINES = {
+    memoring: { grab: '앗, 어디 가요?!', land: '휴, 무사히 착지했어요!', trick: '체크! 오늘 할 일 확인 완료!', fx: '✔️' },
+    cat: { grab: '놔. …아니, 잠깐 그대로.', land: '착지. 별거 아냐.', trick: '사냥 개시. 커서 어딨어.', fx: '🐾' },
+    octopus: { grab: '말랑… 떨어뜨리지 말아 주세요.', land: '쿵! 괜찮아요.', trick: '하이파이브! 오늘도 화이팅이에요.', fx: '🖐️' },
+    teddy: { grab: '주인님, 조심히 부탁드립니다.', land: '무사히 내려왔습니다, 주인님.', trick: '차 한잔 하시겠습니까, 주인님?', fx: '🍵' },
+    dino: { grab: '이보게, 내려놓게!', land: '허허, 쥐라기 뼈대는 튼튼하구먼.', trick: '크아앙! 불 맛 좀 보겠나!', fx: '🔥' },
+    otter: { grab: '어디 간다요~?', land: '조약돌은 무사하다요.', trick: '조약돌 자랑한다요~', fx: '🪨' },
+  };
   let char = CH[0];
 
   const list = $('#charList');
@@ -307,18 +333,19 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
 
   /* ── 체험 튜토리얼 ── */
   const STEPS = [
-    { id: 'open', label: '책갈피 열기', tip: () => `오른쪽 아래 ${char.name}을(를) 눌러 책갈피를 열어 보세요.`, target: '#pet' },
+    { id: 'open', label: '책갈피 열기', tip: () => `오른쪽 아래 ${eul(char.name)} 눌러 책갈피를 열어 보세요.`, target: '#pet' },
+    { id: 'drag', label: '펫 잡아 옮기기', tip: () => `${eul(char.name)} 마우스로 꾹 잡고 끌어 보세요. 놓으면 바닥으로 떨어져요. 두 번 클릭하면 특별한 반응도 해요.`, target: '#pet' },
     { id: 'write', label: '메모 쓰기', tip: () => '맨 위 + 를 눌러 새 메모를 열고 아무 말이나 적어 보세요.', target: '#newBtn' },
     { id: 'alarm', label: '날짜로 알람', tip: () => '메모에 “내일 오후 3시 팀 회의”처럼 날짜와 시간을 넣어 보세요. 바로 알람이 잡혀요. (날짜 예시 넣기 버튼도 있어요)', target: '#noteText' },
     { id: 'sticker', label: '스티커 붙이기', tip: () => '스티커 버튼을 눌러 하나 골라 붙여 보세요.', target: '#stkBtn' },
     { id: 'fold', label: '책갈피로 접기', tip: () => '접기를 누르면 메모가 책갈피 탭이 되고, 펫이 알람을 알려줘요.', target: '#foldBtn' },
-    { id: 'character', label: '캐릭터 바꾸기', tip: () => '아래에서 다른 캐릭터를 골라 보세요. 펫과 말투가 바뀌어요.', target: '#picker' },
+    { id: 'character', label: '캐릭터 바꾸기', tip: () => '아래에서 다른 캐릭터를 골라 보세요. 펫, 말투, 메모지 테마가 함께 바뀌어요.', target: '#picker' },
   ];
   const done = new Set();
   let started = false, events = [], bubbleT = 0;
 
   function say(text, ms = 4500) {
-    const b = $('#bubble'); b.textContent = text; b.classList.add('on');
+    const b = $('#bubble'); b.textContent = text; b.classList.add('on'); placeBubble();
     clearTimeout(bubbleT); bubbleT = setTimeout(() => b.classList.remove('on'), ms);
   }
   function mark(id) {
@@ -348,25 +375,116 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
       $('#guideText').textContent = '체험 완료! 실제 앱에서도 같은 흐름으로 쓸 수 있어요. 아래에서 내 컴퓨터용 파일을 받아 보세요.';
     }
   }
+  function applyTheme(c) {
+    const t = THEME[c.id], d = $('#demo').style;
+    for (const [k, v] of Object.entries({ w1: t.w1, w2: t.w2, np: t.np, ni: t.ni, t1: t.t[0], t2: t.t[1], t3: t.t[2], acc: t.acc, accbg: t.accbg, accink: t.accink, nf: t.nf, tr: t.tr })) d.setProperty('--' + k, v);
+    $('#themeName').textContent = t.name + ' 테마';
+  }
   function setChar(c, user) {
     const changed = c !== char;
     char = c;
-    const pet = $('#pet');
-    $('#petImg').src = `assets/chars/${c.id}.webp`;
-    pet.classList.toggle('otter', c.id === 'otter');
-    pet.setAttribute('aria-label', `${c.name}을(를) 눌러 책갈피 열기`);
+    applyTheme(c);
+    play('idle');
+    $('#pet').setAttribute('aria-label', `${c.name}: 누르면 책갈피 열기, 잡아서 끌어 옮기기, 두 번 누르면 반응`);
     picker.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === c.id)));
     if (user) { say(c.hello); push({ event: 'character_select', character: c.id }); if (changed) mark('character'); }
     render();
   }
 
+  /* ── 펫: 스프라이트 애니메이션, 잡아서 끌기, 떨어지기, 두 번 클릭 반응 ── */
+  const desk = $('#desk'), pet = $('#pet'), sprite = $('#sprite');
+  const SIZE = 96, FLOOR_GAP = 38;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = { x: 0, y: 0 }, anim = null, mode = '';
+  const floorY = () => desk.clientHeight - FLOOR_GAP - SIZE;
+  function place() { pet.style.transform = `translate(${pos.x}px,${pos.y}px)`; placeBubble(); }
+  function placeBubble() {
+    const b = $('#bubble'); if (!b) return;
+    const bw = b.offsetWidth || 200, bh = b.offsetHeight || 48;
+    const left = Math.max(8, Math.min(desk.clientWidth - bw - 8, pos.x + SIZE / 2 - bw + 24));
+    const top = Math.max(8, pos.y - bh - 6);
+    b.style.left = left + 'px'; b.style.top = top + 'px';
+  }
+  function play(name, onEnd) {
+    const [n, fps] = SPRITE[char.id][name] || SPRITE[char.id].idle;
+    mode = name;
+    sprite.style.backgroundImage = `url(assets/pet/${char.id}/${name}.webp)`;
+    sprite.style.backgroundPosition = '0 0';
+    pet.classList.toggle('still', name === 'idle' && n === 1);
+    if (anim) anim.cancel();
+    anim = null;
+    if (n > 1 && !reduce) {
+      anim = sprite.animate([{ backgroundPositionX: '0px' }, { backgroundPositionX: -SIZE * n + 'px' }],
+        { duration: (n / fps) * 1000, iterations: name === 'react' ? 1 : Infinity, easing: `steps(${n})` });
+      if (name === 'react') anim.onfinish = () => (onEnd ? onEnd() : play('idle'));
+    } else if (name === 'react') {
+      setTimeout(() => (onEnd ? onEnd() : play('idle')), 700);
+    }
+  }
+  function burst(symbol) {
+    const f = document.createElement('span'); f.className = 'fx'; f.textContent = symbol;
+    f.style.left = pos.x + SIZE / 2 - 14 + 'px'; f.style.top = pos.y - 10 + 'px';
+    desk.append(f); setTimeout(() => f.remove(), 1000);
+  }
+  function fall() {
+    const target = floorY();
+    if (reduce) { pos.y = target; place(); return land(); }
+    let v = 0;
+    const step = () => {
+      v += 1.4; pos.y = Math.min(target, pos.y + v); place();
+      if (pos.y < target) requestAnimationFrame(step); else land();
+    };
+    requestAnimationFrame(step);
+  }
+  function land() {
+    play('react');
+    say(LINES[char.id].land, 3500);
+    mark('drag');
+  }
+  let press = null;
+  pet.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    pet.setPointerCapture(e.pointerId);
+    press = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - pos.x, oy: e.clientY - pos.y, moved: false };
+  });
+  pet.addEventListener('pointermove', (e) => {
+    if (!press || press.id !== e.pointerId) return;
+    if (!press.moved && Math.hypot(e.clientX - press.sx, e.clientY - press.sy) < 6) return;
+    if (!press.moved) { press.moved = true; pet.classList.add('dragging'); play('dragged'); say(LINES[char.id].grab, 2500); }
+    pos.x = Math.max(0, Math.min(desk.clientWidth - SIZE, e.clientX - press.ox));
+    pos.y = Math.max(0, Math.min(floorY(), e.clientY - press.oy));
+    place();
+  });
+  const release = (e) => {
+    if (!press || press.id !== e.pointerId) return;
+    const moved = press.moved; press = null;
+    pet.classList.remove('dragging');
+    if (moved) { pet.dataset.justDragged = '1'; setTimeout(() => delete pet.dataset.justDragged, 0); fall(); }
+  };
+  pet.addEventListener('pointerup', release);
+  pet.addEventListener('pointercancel', release);
+  pet.addEventListener('dblclick', () => {
+    play('react'); burst(LINES[char.id].fx); say(LINES[char.id].trick, 3500);
+  });
+  function resetPet() { pos = { x: desk.clientWidth - SIZE - 6, y: floorY() }; place(); }
+  addEventListener('resize', () => { pos.x = Math.min(pos.x, desk.clientWidth - SIZE); pos.y = Math.min(pos.y, floorY()); place(); });
+
   const note = $('#note'), text = $('#noteText'), chips = $('#chips'), stickers = $('#stickers');
-  $('#pet').addEventListener('click', () => {
+  // 한 번 클릭은 책갈피 열기, 두 번 클릭은 반응이라 한 번 클릭은 잠깐 기다렸다 실행한다
+  let clickT = 0;
+  function toggleShelf() {
     const open = $('#shelf').classList.toggle('open');
     if (open) { mark('open'); say(done.has('write') ? '메모 탭을 누르면 다시 열려요.' : '+ 를 눌러 새 메모를 써 보세요.'); }
+  }
+  $('#pet').addEventListener('click', (e) => {
+    if (pet.dataset.justDragged) return;
+    clearTimeout(clickT);
+    if (e.detail >= 2) return;
+    if (e.detail === 0) return toggleShelf();   // 키보드(Enter·Space)
+    clickT = setTimeout(toggleShelf, 260);
   });
   function openNote(sample) {
-    note.classList.add('open'); text.value = sample || ''; stickers.innerHTML = ''; updateChips(); text.focus();
+    note.classList.add('open'); text.value = sample || ''; stickers.innerHTML = ''; updateChips(); text.focus({ preventScroll: true });
     $('#pal').classList.remove('open');
   }
   $('#newBtn').addEventListener('click', () => openNote(''));
@@ -389,7 +507,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); fold(); } });
   $('#exBtn').addEventListener('click', () => {
     text.value = (text.value.trim() ? text.value.trim() + '\n' : '') + '내일 오후 3시 팀 회의';
-    text.dispatchEvent(new Event('input')); text.focus();
+    text.dispatchEvent(new Event('input')); text.focus({ preventScroll: true });
   });
   $('#stkBtn').addEventListener('click', () => $('#pal').classList.toggle('open'));
   $('#pal').addEventListener('click', (e) => {
@@ -415,11 +533,11 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   $('#resetBtn').addEventListener('click', () => {
     done.clear(); started = false; note.classList.remove('open'); $('#shelf').classList.remove('open');
     document.querySelectorAll('#shelf .tab.fresh').forEach((t) => t.remove());
-    char = null; setChar(CH[0], false); say(CH[0].hello);
+    char = null; setChar(CH[0], false); resetPet(); say(CH[0].hello);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#pal').classList.remove('open'); });
   $('#noteHint').textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘+Enter로 접기' : 'Ctrl+Enter로 접기';
-  char = null; setChar(CH[0], false);
+  char = null; setChar(CH[0], false); resetPet();
   setTimeout(() => say(char.hello), 900);
 
   /* ── 다운로드: 내 OS 표시와 클릭 기록 ── */
