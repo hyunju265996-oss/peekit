@@ -1,0 +1,48 @@
+# 팀 저장소(forethinkfi/HK06_mikangscone)의 릴리스 설치 파일을 이 저장소 릴리스로 복사한다.
+# Actions → Copy PeeKit release → Run workflow에서 버전(예: v0.3.3)을 넣고 직접 실행한다.
+name: Copy PeeKit release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 복사할 버전 태그
+        required: true
+        default: v0.3.3
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers from the team release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir files
+          gh release download "$TAG" --repo forethinkfi/HK06_mikangscone --dir files --pattern '*.exe' --pattern '*.dmg'
+          ls -l files
+          test "$(ls files | wc -l)" -ge 4
+      - name: Create the release in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          cat > notes.md <<NOTES
+          바탕화면 가장자리에 책갈피처럼 붙는 메모지 + AI 비서 캐릭터, PeeKit ${version} 설치 파일이에요.
+
+          - Windows 일반 설치(권장): PeeKit-${version}-windows-setup.exe
+          - Windows 포터블(설치 없이 실행): PeeKit-Windows.exe
+          - Mac Apple Silicon(M1, M2 등): PeeKit-${version}-mac-arm64.dmg
+          - Mac Intel: PeeKit-${version}-mac-x64.dmg
+
+          Windows에서 "PC 보호" 경고가 뜨면 "추가 정보 → 실행"을 누르세요.
+          Mac에서 첫 실행이 막히면 https://support.apple.com/ko-kr/102445 를 따라 주세요.
+
+          원본: https://github.com/forethinkfi/HK06_mikangscone/releases/tag/${TAG}
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create "$TAG" files/* --repo "$GITHUB_REPOSITORY" --target main --title "PeeKit ${version}" --notes-file notes.md
