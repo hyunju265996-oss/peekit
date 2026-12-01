@@ -53,22 +53,38 @@ button{font:inherit;color:inherit;cursor:pointer}
 .desk .win::before{content:"";position:absolute;inset:0 0 auto;height:22px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.75)}
 .desk .win i{position:absolute;left:8%;height:8px;border-radius:4px;background:rgba(60,60,80,.13)}
 .taskbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
-.pet{position:absolute;left:0;top:0;width:96px;height:96px;border:0;padding:0;background:none;cursor:grab;touch-action:none;z-index:4;border-radius:24px}
-.pet.dragging{cursor:grabbing;z-index:6}
+.pet{position:absolute;left:0;top:0;width:96px;height:96px;border:0;padding:0;background:none;cursor:grab;touch-action:none;z-index:4}
+.pet:focus{outline:none}
+.pet:focus-visible .sprite{outline:2px dashed var(--acc);outline-offset:-6px;border-radius:20px}
+.pet.dragging{cursor:grabbing;z-index:7}
+.pet.receiving .sprite{filter:drop-shadow(0 0 10px var(--acc)) drop-shadow(0 6px 6px rgba(0,0,0,.2))}
+.pet .body{display:block;width:96px;height:96px}
+.pet.left .body{transform:scaleX(-1)}
 .sprite{display:block;width:96px;height:96px;background-repeat:no-repeat;background-size:auto 96px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2));pointer-events:none}
 .pet.still .sprite{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-3px)}}
+.perch{position:absolute;right:0;top:6px;width:78px;height:auto;z-index:4;cursor:pointer;opacity:0;transform:translateY(30px) scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.perch.on{opacity:1;transform:none;pointer-events:auto}
+.sound{position:absolute;left:10px;top:10px;z-index:6;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:0;background:rgba(255,255,255,.8);color:#33302b;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.sound[aria-pressed="true"]{background:var(--acc);color:#fff}
+.desk.dropping{outline:3px dashed var(--acc);outline-offset:-8px}
+.photo{display:none;padding:0 14px 6px}
+.photo.on{display:block}
+.photo img{max-width:100%;max-height:96px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.tray{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--soft)}
+.give{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;border:1.5px dashed var(--acc);background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600;cursor:grab;touch-action:none}
+.give img{width:28px;height:36px;border-radius:4px}
 .fx{position:absolute;font-size:28px;pointer-events:none;z-index:7;animation:fx 1s ease-out forwards}
 @keyframes fx{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(-6px) scale(1.1)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
-.bubble{position:absolute;left:0;top:0;z-index:5;max-width:min(240px,62%);padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;color:var(--ink)}
+.bubble{position:absolute;left:0;top:0;z-index:6;max-width:min(240px,62%);padding:10px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;line-height:1.5;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;color:var(--ink)}
 .bubble.on{opacity:1;transform:none}
-.shelf{position:absolute;right:0;top:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}
+.shelf{position:absolute;right:0;top:118px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}
 .shelf.open{transform:none}
 .tab{display:block;min-width:42px;max-width:150px;padding:10px 10px 10px 14px;border-radius:var(--tr) 0 0 var(--tr);border:0;background:var(--tc,var(--t1));color:var(--ni);font-weight:700;font-size:13px;text-align:left;box-shadow:-3px 3px 8px rgba(0,0,0,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab.new{background:var(--acc);color:#fff;font-size:18px;line-height:1;padding:8px 12px}
 .tab.fresh{animation:pop .5s}
 @keyframes pop{0%{transform:translateX(30px)}60%{transform:translateX(-6px)}100%{transform:none}}
-.note{position:absolute;right:120px;top:26px;width:min(300px,calc(100% - 140px));border-radius:calc(var(--tr) + 4px);background:var(--np);color:var(--ni);box-shadow:var(--shadow);display:none;flex-direction:column;overflow:visible}
+.note{position:absolute;z-index:5;right:120px;top:26px;width:min(300px,calc(100% - 140px));border-radius:calc(var(--tr) + 4px);background:var(--np);color:var(--ni);box-shadow:var(--shadow);display:none;flex-direction:column;overflow:visible}
 .note.open{display:flex}
 .note header{display:flex;align-items:center;gap:8px;padding:10px 12px 0;font-size:13px;color:#8b8170}
 .note textarea{border:0;background:transparent;resize:none;height:118px;padding:8px 14px;font:17px/1.55 var(--nf);color:var(--ni);outline:none}
@@ -85,10 +101,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pal button:hover{background:#f1e8d6}
 .hint{animation:hint 1.2s ease-in-out infinite;box-shadow:0 0 0 3px var(--sun)!important;border-radius:12px}
 @keyframes hint{50%{box-shadow:0 0 0 7px rgba(243,198,79,.35)!important}}
-.pet.hint{border-radius:24px}
+/* 테마별 책갈피: 앱 src/themes 폴더의 theme.css 책갈피 모양을 따름 */
+.demo[data-pack="memoring"] .tab:not(.new){background:#fff;border-left:4px solid var(--tc,var(--t1));border-radius:8px 0 0 8px}
+.demo[data-pack="cat"] .tab{border:1px solid #d6d4cc;border-right:0;border-radius:3px 0 0 3px;box-shadow:none}
+.demo[data-pack="cat"] .tab:not(.new){background-image:repeating-linear-gradient(0deg,transparent 0 11px,#e4e2da 11px 12px)}
+.demo[data-pack="octopus"] .tab{position:relative;overflow:visible;border-radius:18px 0 0 18px}
+.demo[data-pack="octopus"] .tab:not(.new)::before{content:"";position:absolute;left:-6px;top:50%;width:18px;height:10px;transform:translateY(-50%) rotate(-12deg);background:rgba(207,224,242,.85);border-radius:2px}
+.demo[data-pack="teddy"] .tab{border-radius:5px 0 0 5px;box-shadow:0 4px 10px #2f231547,inset 0 -2px 0 #45311c1a}
+.demo[data-pack="teddy"] .tab:not(.new){background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.12) 0 3px,transparent 3px 7px)}
+.demo[data-pack="dino"] .tab{--brick:var(--tc,var(--t1));padding-top:14px;border:1px solid color-mix(in srgb,var(--brick) 70%,#31271a);border-right:0;border-radius:4px 0 0 4px;background:radial-gradient(ellipse 5px 3px at 14px 5px,color-mix(in srgb,var(--brick) 43%,white) 91%,transparent),radial-gradient(ellipse 5px 3px at 34px 5px,color-mix(in srgb,var(--brick) 43%,white) 91%,transparent),linear-gradient(color-mix(in srgb,var(--brick) 63%,white) 0 7px,color-mix(in srgb,var(--brick) 70%,#31271a) 7px 8px,var(--brick) 8px);box-shadow:inset 0 -5px color-mix(in srgb,var(--brick) 70%,#31271a),0 3px 5px #15100e4f}
+.demo[data-pack="dino"] .tab.new{--brick:#fff2ce;color:#222819}
+.demo[data-pack="otter"] .tab{border:1px solid #c7958c;border-right:0;border-radius:14px 0 0 14px}
+.demo[data-pack="otter"] .tab:not(.new){background-image:radial-gradient(circle at 90% 110%,rgba(255,255,255,.55) 0 10px,transparent 11px)}
 /* 체험 진행 */
-.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 8px;padding:0;list-style:none}
-.steps li{padding:8px 6px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12.5px;line-height:1.35;text-align:center;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0 8px;padding:0;list-style:none}
+.steps li{padding:8px 4px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12.5px;line-height:1.35;text-align:center;color:var(--soft)}
 .steps li b{display:block;font-size:12px}
 .steps li.now{border-color:var(--ink);color:var(--ink);font-weight:700}
 .steps li.done{background:var(--accbg);border-color:transparent;color:var(--accink)}
@@ -155,6 +182,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   <div class="wrap">
     <a class="logo disp" href="#top"><img src="icon.png" alt="">PeeKit</a>
     <nav aria-label="페이지 안내">
+      <a href="#ai">AI 비서</a>
       <a href="#features">기능</a>
       <a href="#characters">캐릭터</a>
       <a href="#try">체험하기</a>
@@ -167,17 +195,20 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   <section class="hero" id="try">
     <div class="wrap">
       <div>
-        <h1 class="disp">날짜만 적으면<br><em>펫 비서</em>가 챙겨요</h1>
-        <p class="lead">바탕화면 책갈피 메모 PeeKit은 화면 가장자리에 책갈피처럼 붙어 있다가 필요할 때 펼쳐지는 메모 앱이에요. “내일 오후 3시 회의”라고 쓰면 알람이 잡히고, 귀여운 펫이 때맞춰 알려줘요.</p>
+        <h1 class="disp">펫 비서에게<br><em>모두 부탁해</em> 보세요!</h1>
+        <p class="lead">PeeKit은 바탕화면 가장자리에 책갈피처럼 붙는 메모 앱이에요. “금요일 오후 3시 치과”라고 부탁하면 AI 비서가 메모와 알람을 만들고, 메모를 정리하고, 일정이 다가오면 펫이 걸어와 알려줘요.</p>
         <div class="cta">
-          <a class="btn primary" href="#download" id="heroDl">무료로 다운로드</a>
+          <a class="btn" id="heroWin" data-os="windows" data-kind="setup" href="https://github.com/hyunju265996-oss/peekit/releases/download/v0.3.3/PeeKit-0.3.3-windows-setup.exe">Windows용 다운로드</a>
+          <a class="btn" id="heroMac" href="#download">Mac용 다운로드</a>
           <a class="btn" href="#demo" id="heroTry">설치 없이 체험하기</a>
         </div>
-        <p class="meta">버전 0.3.3 · Windows · macOS · 메모는 내 컴퓨터에만 저장돼요</p>
+        <p class="meta">무료 · 버전 0.3.3 · 메모는 내 컴퓨터에만 저장돼요 · Mac은 칩 종류에 맞는 파일을 아래에서 골라요</p>
       </div>
 
       <div class="demo" id="demo">
         <div class="desk" id="desk" aria-label="PeeKit 체험용 바탕화면">
+          <button class="sound" id="soundBtn" type="button" aria-pressed="false">🔇 소리 켜기</button>
+          <img class="perch" id="perch" alt="책갈피 위에 올라간 펫. 우클릭하면 내려와요" src="assets/chars/memoring.webp">
           <div class="win" aria-hidden="true"><i style="top:40px;width:60%"></i><i style="top:60px;width:75%"></i><i style="top:80px;width:50%"></i><i style="top:110px;width:68%"></i></div>
           <div class="shelf" id="shelf">
             <button class="tab new" id="newBtn" type="button" aria-label="새 메모">+</button>
@@ -187,6 +218,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
           <div class="note" id="note" role="dialog" aria-label="메모">
             <header><span>새 메모</span><span style="margin-left:auto" id="noteHint">Ctrl/⌘+Enter로 접기</span></header>
             <textarea id="noteText" aria-label="메모 내용" placeholder="여기에 메모를 적어 보세요"></textarea>
+            <div class="photo" id="notePhoto"></div>
             <div class="chips" id="chips" aria-live="polite"></div>
             <div class="stickers" id="stickers" aria-hidden="true"></div>
             <footer>
@@ -199,12 +231,29 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
             </footer>
           </div>
           <div class="bubble" id="bubble" role="status"></div>
-          <button class="pet still" id="pet" type="button" aria-label="펫: 누르면 책갈피 열기, 잡아서 끌어 옮기기, 두 번 누르면 반응"><span class="sprite" id="sprite"></span></button>
+          <button class="pet still" id="pet" type="button" aria-label="펫: 우클릭하면 책갈피 위로 올라가 책갈피가 열려요. 잡아서 끌어 옮기고, 두 번 누르면 반응해요"><span class="body"><span class="sprite" id="sprite"></span></span></button>
           <div class="taskbar" aria-hidden="true"></div>
         </div>
         <ol class="steps" id="steps"></ol>
         <div class="guide"><p id="guideText"></p><button class="btn small" type="button" id="resetBtn">처음부터</button></div>
+        <div class="tray" id="tray"><span>펫에게 건네 보기</span>
+          <span class="give" draggable="true" id="giveText" data-text="토요일 오후 2시 친구 결혼식 🎉 축의금 챙기기">📝 복사한 글</span>
+          <span class="give" draggable="true" id="givePoster" data-text="12월 6일 토요일 오후 2시 독서모임 (2층 카페)"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' rx='4' fill='%23f6d7a8'/%3E%3Crect x='6' y='8' width='48' height='26' rx='3' fill='%235f8a5a'/%3E%3Ctext x='30' y='26' font-size='11' text-anchor='middle' fill='white' font-family='sans-serif'%3E%EB%8F%85%EC%84%9C%3C/text%3E%3Ctext x='30' y='50' font-size='9' text-anchor='middle' fill='%2333302b' font-family='sans-serif'%3E12.6 %ED%86%A0%3C/text%3E%3Ctext x='30' y='64' font-size='9' text-anchor='middle' fill='%2333302b' font-family='sans-serif'%3E%EC%98%A4%ED%9B%84 2%EC%8B%9C%3C/text%3E%3C/svg%3E">포스터 사진</span>
+        </div>
         <div class="picker" id="picker"><span>캐릭터 바꾸기</span><span class="theme-name" id="themeName"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ai">
+    <div class="wrap">
+      <h2 class="disp">말로 부탁하면 AI 비서가 정리해요</h2>
+      <p class="sub">AI 비서 메뉴에 평소 말투로 적거나, 메모를 접기만 하면 돼요. Claude 키나 AI 이용 코드를 연결하면 더 똑똑해지고, 없어도 앱에 들어 있는 규칙 기반 정리로 날짜와 알람을 잡아요.</p>
+      <div class="feats">
+        <article class="feat"><div class="ico" style="background:#fff3c6">🗣️</div><h3>부탁하기</h3><p><code>금요일 오후 3시 치과</code>라고 부탁하면 새 메모가 만들어지고 알람이 맞춰져요.</p></article>
+        <article class="feat"><div class="ico" style="background:#e5efdf">✨</div><h3>AI 정리</h3><p>메모를 접으면 키워드·요점·일정을 뽑아 알맞은 섹션에 넣고, 비슷한 메모는 합치자고 제안해요.</p></article>
+        <article class="feat"><div class="ico" style="background:#f8dfe4">🖼️</div><h3>사진 속 날짜 읽기</h3><p>포스터나 공지 사진을 펫에게 건네면 날짜와 할 일을 읽어 알람을 맞춰요. (Claude 키 연결 시)</p></article>
+        <article class="feat"><div class="ico" style="background:#d6e6f7">☀️</div><h3>브리핑과 날씨</h3><p>아침마다 오늘 일정과 날씨를 말해 주고, <code>내일 비 와?</code>처럼 물으면 우산까지 챙겨 줘요.</p></article>
       </div>
     </div>
   </section>
@@ -214,9 +263,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
       <h2 class="disp">작업 화면은 가리지 않고, 필요할 때만 펼쳐요</h2>
       <p class="sub">평소에는 화면 끝에 얇은 책갈피만 보여요. 쓰고, 접고, 다시 꺼내는 흐름이 종이 메모처럼 가벼워요.</p>
       <div class="feats">
-        <article class="feat"><div class="ico" style="background:#fff3c6">🔖</div><h3>책갈피 메모</h3><p>펫을 우클릭하면 책갈피가 펼쳐져요. <code>업무</code> <code>생활</code>처럼 섹션으로 모이고, 화면 끝에 마우스를 대면 최근 메모가 살짝 나와요.</p></article>
+        <article class="feat"><div class="ico" style="background:#fff3c6">🔖</div><h3>책갈피 메모</h3><p>펫을 우클릭하면 펫이 책갈피 위로 올라가며 책갈피가 펼쳐져요. <code>업무</code> <code>생활</code>처럼 섹션으로 모이고, 화면 끝에 마우스를 대면 최근 메모가 살짝 나와요.</p></article>
         <article class="feat"><div class="ico" style="background:#e5efdf">⏰</div><h3>날짜를 쓰면 알람</h3><p>“내일 12시까지 회의자료 제출”처럼 쓰고 접으면 날짜와 시간을 알아서 찾아 알람을 맞추고, 마감은 미리 알려줘요.</p></article>
-        <article class="feat"><div class="ico" style="background:#f8dfe4">🐾</div><h3>움직이는 펫 비서</h3><p>바닥을 걸어 다니다 일정이 가까워지면 말풍선으로 알려줘요. 아침에는 오늘 일정과 날씨를 브리핑해요.</p></article>
+        <article class="feat"><div class="ico" style="background:#f8dfe4">🐾</div><h3>움직이는 펫 비서</h3><p>바닥을 걸어 다니다 일정이 가까워지면 말풍선으로 알려줘요. 잡아서 옮기고, 글이나 사진을 건네면 메모로 만들어 줘요.</p></article>
         <article class="feat"><div class="ico" style="background:#d6e6f7">🗂️</div><h3>전체보기와 AI 정리</h3><p>주간 달력, 메모 검색, 고정 메모를 한 위젯에서 봐요. AI 정리로 키워드와 요점, 일정을 뽑아요.</p></article>
       </div>
     </div>
@@ -272,6 +321,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   // 받침에 따라 을/를을 고른다 (메모링을, 문어를)
   const eul = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c % 28 ? '을' : '를'); };
   const push = (data) => { window.dataLayer = window.dataLayer || []; window.dataLayer.push(data); };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
   /* ── 캐릭터 ── */
   const CH = [
@@ -290,22 +340,38 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   ];
   // 캐릭터를 고르면 앱처럼 테마가 함께 바뀐다 (색은 앱의 src/themes/*/theme.css에서 가져옴)
   const THEME = {
-    memoring: { name: '기본', w1: '#f4f4f5', w2: '#fef3c7', np: '#ffffff', ni: '#18181b', t: ['#fef3c7', '#e4e4e7', '#f4f4f5'], acc: '#18181b', accbg: '#fef3c7', accink: '#7a5a00', nf: 'Pretendard,sans-serif', tr: '12px' },
-    cat: { name: '모노 스케치', w1: '#f7f6f2', w2: '#d6d4cc', np: '#ffffff', ni: '#1c1c1c', t: ['#f3e58a', '#eeede8', '#e6e4dd'], acc: '#1c1c1c', accbg: '#eeede8', accink: '#1c1c1c', nf: 'Pretendard,sans-serif', tr: '4px' },
+    memoring: { name: '기본', w1: '#f4f4f5', w2: '#fef3c7', np: '#ffffff', ni: '#18181b', t: ['#fde68a', '#a7d3f5', '#f9a8c9'], acc: '#18181b', accbg: '#fef3c7', accink: '#7a5a00', nf: 'Pretendard,sans-serif', tr: '12px' },
+    cat: { name: '모노 스케치', w1: '#f7f6f2', w2: '#d6d4cc', np: '#ffffff', ni: '#1c1c1c', t: ['#f3e58a', '#ffffff', '#eeede8'], acc: '#1c1c1c', accbg: '#eeede8', accink: '#1c1c1c', nf: 'Pretendard,sans-serif', tr: '4px' },
     octopus: { name: '파스텔', w1: '#dcebf8', w2: '#f9dde3', np: '#f9f6fb', ni: '#4a4458', t: ['#f9dde3', '#e3dbf4', '#d8eee4'], acc: '#7a68b5', accbg: '#f0ebfb', accink: '#5b4b99', nf: 'Gaegu,cursive', tr: '18px' },
-    teddy: { name: '빈티지 크래프트', w1: '#dbe0c7', w2: '#e9d6a9', np: '#f9f0dd', ni: '#3e3427', t: ['#e9d6a9', '#dbe0c7', '#e1c2ab'], acc: '#5d6b4d', accbg: '#dbe0c7', accink: '#3f4a33', nf: "'Gowun Dodum',serif", tr: '6px' },
-    dino: { name: '블록 장난감', w1: '#81cff8', w2: '#a3dc57', np: '#fffdfa', ni: '#222819', t: ['#ffd247', '#ff963e', '#f9a3db'], acc: '#316622', accbg: '#daefa9', accink: '#316622', nf: 'Jua,sans-serif', tr: '2px' },
+    teddy: { name: '빈티지 크래프트', w1: '#dbe0c7', w2: '#e9d6a9', np: '#f9f0dd', ni: '#3e3427', t: ['#d8b98a', '#b9c49c', '#d9a98a'], acc: '#5d6b4d', accbg: '#dbe0c7', accink: '#3f4a33', nf: "'Gowun Dodum',serif", tr: '6px' },
+    dino: { name: '블록 장난감', w1: '#81cff8', w2: '#a3dc57', np: '#fffdfa', ni: '#222819', t: ['#ffd247', '#ff963e', '#5bb42a'], acc: '#316622', accbg: '#daefa9', accink: '#316622', nf: 'Jua,sans-serif', tr: '2px' },
     otter: { name: '산호빛 물가', w1: '#deeff6', w2: '#ffc6ad', np: '#f8fcff', ni: '#294855', t: ['#badbec', '#cce7e8', '#f4d2c5'], acc: '#386983', accbg: '#deeff6', accink: '#294855', nf: 'Pretendard,sans-serif', tr: '14px' },
   };
-  // 앱 펫 스프라이트: [프레임 수, 초당 프레임]
-  const SPRITE = {"memoring": {"idle": [1, 5], "dragged": [1, 5], "react": [1, 2]}, "cat": {"idle": [6, 5], "dragged": [8, 14], "react": [4, 10]}, "octopus": {"idle": [8, 5], "dragged": [10, 12], "react": [4, 10]}, "teddy": {"idle": [1, 5], "dragged": [10, 11], "react": [4, 10]}, "dino": {"idle": [4, 4], "dragged": [8, 10], "react": [4, 9]}, "otter": {"idle": [1, 5], "dragged": [4, 6], "react": [3, 5]}};
+  // 앱 펫 스프라이트: [프레임 수, 초당 프레임] (pet/assets/species/*/species.json). 걷기 그림은 오른쪽을 본다.
+  const SPRITE = {
+    memoring: { idle: [1, 5], dragged: [1, 5], react: [1, 2], walk: [4, 10] },
+    cat: { idle: [6, 5], dragged: [8, 14], react: [4, 10], walk: [8, 12] },
+    octopus: { idle: [8, 5], dragged: [10, 12], react: [4, 10], walk: [12, 13] },
+    teddy: { idle: [1, 5], dragged: [10, 11], react: [4, 10], walk: [4, 6] },
+    dino: { idle: [4, 4], dragged: [8, 10], react: [4, 9], walk: [8, 9] },
+    otter: { idle: [1, 5], dragged: [4, 6], react: [3, 5], walk: [4, 7] },
+  };
+  // 앱 펫 효과음 (pet/src/renderer/petSounds.ts와 같은 짝)
+  const SOUND = {
+    memoring: { bookmark: 'paper-slide', wall: 'paper-tap', land: 'land-paper', gesture: 'pencil-stroke', receive: 'paper-slide' },
+    cat: { bookmark: 'cat-bookmark-land', wall: 'paw-hit', land: 'cat-soft-land', gesture: 'cat-soft-greeting', receive: 'cat-soft-receive' },
+    octopus: { bookmark: 'suction', wall: 'suction-hit', land: 'land-octopus', gesture: 'suction', receive: 'paper-slide' },
+    teddy: { bookmark: 'fabric', wall: 'cushion', land: 'land-teddy', gesture: 'fabric', receive: 'paper-slide' },
+    dino: { bookmark: 'block', wall: 'block-hit', land: 'land-blocks', gesture: 'dragon-breath', receive: 'paper-slide' },
+    otter: { bookmark: 'otter-bookmark', wall: 'otter-wall', land: 'otter-land', gesture: 'otter-gift', receive: 'otter-receive' },
+  };
   const LINES = {
-    memoring: { grab: '앗, 어디 가요?!', land: '휴, 무사히 착지했어요!', trick: '체크! 오늘 할 일 확인 완료!', fx: '✔️' },
-    cat: { grab: '놔. …아니, 잠깐 그대로.', land: '착지. 별거 아냐.', trick: '사냥 개시. 커서 어딨어.', fx: '🐾' },
-    octopus: { grab: '말랑… 떨어뜨리지 말아 주세요.', land: '쿵! 괜찮아요.', trick: '하이파이브! 오늘도 화이팅이에요.', fx: '🖐️' },
-    teddy: { grab: '주인님, 조심히 부탁드립니다.', land: '무사히 내려왔습니다, 주인님.', trick: '차 한잔 하시겠습니까, 주인님?', fx: '🍵' },
-    dino: { grab: '이보게, 내려놓게!', land: '허허, 쥐라기 뼈대는 튼튼하구먼.', trick: '크아앙! 불 맛 좀 보겠나!', fx: '🔥' },
-    otter: { grab: '어디 간다요~?', land: '조약돌은 무사하다요.', trick: '조약돌 자랑한다요~', fx: '🪨' },
+    memoring: { grab: '앗, 어디 가요?!', land: '휴, 무사히 착지했어요!', trick: '체크! 오늘 할 일 확인 완료!', fx: '✔️', perch: '책갈피 위로 올라왔어요!', get: '받았어요! 메모로 만들게요!' },
+    cat: { grab: '놔. …아니, 잠깐 그대로.', land: '착지. 별거 아냐.', trick: '사냥 개시. 커서 어딨어.', fx: '🐾', perch: '책갈피 위가 내 자리야.', get: '받았어. 메모로 해 둘게.' },
+    octopus: { grab: '말랑… 떨어뜨리지 말아 주세요.', land: '쿵! 괜찮아요.', trick: '하이파이브! 오늘도 화이팅이에요.', fx: '🖐️', perch: '영차, 책갈피 꺼내 드릴게요.', get: '촉수로 꼭 잡았어요. 메모로 둘게요.' },
+    teddy: { grab: '주인님, 조심히 부탁드립니다.', land: '무사히 내려왔습니다, 주인님.', trick: '차 한잔 하시겠습니까, 주인님?', fx: '🍵', perch: '주인님, 책갈피를 펼쳐 두었습니다.', get: '잘 받았습니다. 메모로 보관하겠습니다.' },
+    dino: { grab: '이보게, 내려놓게!', land: '허허, 쥐라기 뼈대는 튼튼하구먼.', trick: '크아앙! 불 맛 좀 보겠나!', fx: '🔥', perch: '책갈피 위가 내 언덕이구먼.', get: '받았네. 메모로 남겨 두겠구먼.' },
+    otter: { grab: '어디 간다요~?', land: '조약돌은 무사하다요.', trick: '조약돌 자랑한다요~', fx: '🪨', perch: '책갈피 위에 올라왔다요.', get: '받았다요. 메모로 해 둔다요~' },
   };
   let char = CH[0];
 
@@ -332,14 +398,16 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   }
 
   /* ── 체험 튜토리얼 ── */
+  const mod = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl';
   const STEPS = [
-    { id: 'open', label: '책갈피 열기', tip: () => `오른쪽 아래 ${eul(char.name)} 눌러 책갈피를 열어 보세요.`, target: '#pet' },
-    { id: 'drag', label: '펫 잡아 옮기기', tip: () => `${eul(char.name)} 마우스로 꾹 잡고 끌어 보세요. 놓으면 바닥으로 떨어져요. 두 번 클릭하면 특별한 반응도 해요.`, target: '#pet' },
-    { id: 'write', label: '메모 쓰기', tip: () => '맨 위 + 를 눌러 새 메모를 열고 아무 말이나 적어 보세요.', target: '#newBtn' },
+    { id: 'open', label: '우클릭으로 책갈피', tip: () => `${eul(char.name)} 마우스 오른쪽 버튼으로 눌러 보세요. 책갈피 위로 올라가며 책갈피가 펼쳐져요. (휴대폰은 펫을 톡)`, target: null },
+    { id: 'drag', label: '펫 잡아 옮기기', tip: () => `펫을 다시 우클릭하면 내려와요. 바닥의 ${eul(char.name)} 꾹 잡고 끌어 보세요. 놓으면 떨어지고, 두 번 클릭하면 특기를 보여줘요.`, target: null },
+    { id: 'write', label: '메모 쓰기', tip: () => '책갈피 맨 위 + 를 눌러 새 메모를 열고 아무 말이나 적어 보세요.', target: '#newBtn' },
     { id: 'alarm', label: '날짜로 알람', tip: () => '메모에 “내일 오후 3시 팀 회의”처럼 날짜와 시간을 넣어 보세요. 바로 알람이 잡혀요. (날짜 예시 넣기 버튼도 있어요)', target: '#noteText' },
     { id: 'sticker', label: '스티커 붙이기', tip: () => '스티커 버튼을 눌러 하나 골라 붙여 보세요.', target: '#stkBtn' },
     { id: 'fold', label: '책갈피로 접기', tip: () => '접기를 누르면 메모가 책갈피 탭이 되고, 펫이 알람을 알려줘요.', target: '#foldBtn' },
-    { id: 'character', label: '캐릭터 바꾸기', tip: () => '아래에서 다른 캐릭터를 골라 보세요. 펫, 말투, 메모지 테마가 함께 바뀌어요.', target: '#picker' },
+    { id: 'give', label: '펫에게 건네기', tip: () => `아래 "복사한 글"이나 "포스터 사진"을 펫에게 끌어다 놓아 보세요. 내 사진 파일을 끌어 놓거나, 글을 복사해 펫 위에서 ${mod}+V 해도 메모가 돼요.`, target: '#tray' },
+    { id: 'character', label: '캐릭터 바꾸기', tip: () => '아래에서 다른 캐릭터를 골라 보세요. 펫, 말투, 메모지와 책갈피 테마가 함께 바뀌어요.', target: '#picker' },
   ];
   const done = new Set();
   let started = false, events = [], bubbleT = 0;
@@ -369,41 +437,66 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
     document.querySelectorAll('.hint').forEach((el) => el.classList.remove('hint'));
     if (current) {
       $('#guideText').textContent = current.tip();
-      const t = $(current.target);
-      if (t && (current.id !== 'write' || $('#shelf').classList.contains('open'))) t.classList.add('hint');
+      const t = current.target && $(current.target);
+      if (t && (current.id !== 'write' || shelfOpen())) t.classList.add('hint');
     } else {
       $('#guideText').textContent = '체험 완료! 실제 앱에서도 같은 흐름으로 쓸 수 있어요. 아래에서 내 컴퓨터용 파일을 받아 보세요.';
     }
   }
+
+  /* ── 소리 (앱 효과음, 기본은 꺼짐) ── */
+  let soundOn = store.get('peekit-sound') === 'on';
+  const audioCache = {};
+  function sfx(event, volume = 0.6) {
+    if (!soundOn) return;
+    const name = SOUND[char.id]?.[event]; if (!name) return;
+    const a = (audioCache[name] ||= new Audio(`assets/sounds/${name}.wav`));
+    try { a.currentTime = 0; a.volume = volume; a.play().catch(() => {}); } catch {}
+  }
+  function paintSound() {
+    const b = $('#soundBtn');
+    b.setAttribute('aria-pressed', String(soundOn));
+    b.textContent = soundOn ? '🔊 소리 끄기' : '🔇 소리 켜기';
+  }
+  $('#soundBtn').addEventListener('click', () => { soundOn = !soundOn; store.set('peekit-sound', soundOn ? 'on' : 'off'); paintSound(); if (soundOn) sfx('gesture'); });
+  paintSound();
+
+  /* ── 테마 ── */
   function applyTheme(c) {
-    const t = THEME[c.id], d = $('#demo').style;
-    for (const [k, v] of Object.entries({ w1: t.w1, w2: t.w2, np: t.np, ni: t.ni, t1: t.t[0], t2: t.t[1], t3: t.t[2], acc: t.acc, accbg: t.accbg, accink: t.accink, nf: t.nf, tr: t.tr })) d.setProperty('--' + k, v);
+    const t = THEME[c.id], d = $('#demo');
+    for (const [k, v] of Object.entries({ w1: t.w1, w2: t.w2, np: t.np, ni: t.ni, t1: t.t[0], t2: t.t[1], t3: t.t[2], acc: t.acc, accbg: t.accbg, accink: t.accink, nf: t.nf, tr: t.tr })) d.style.setProperty('--' + k, v);
+    d.dataset.pack = c.id;
     $('#themeName').textContent = t.name + ' 테마';
+    // 기본 책갈피 두 개도 테마 색으로
+    const tabs = [...document.querySelectorAll('#shelf .tab[data-sample]')];
+    tabs.forEach((tab, i) => tab.style.setProperty('--tc', t.t[(i + 1) % 3]));
   }
   function setChar(c, user) {
     const changed = c !== char;
     char = c;
     applyTheme(c);
-    play('idle');
-    $('#pet').setAttribute('aria-label', `${c.name}: 누르면 책갈피 열기, 잡아서 끌어 옮기기, 두 번 누르면 반응`);
+    $('#perch').src = `assets/chars/${c.id}.webp`;
+    if (!perched) play(walking ? 'walk' : 'idle');
+    $('#pet').setAttribute('aria-label', `${c.name}: 우클릭하면 책갈피 위로 올라가 책갈피가 열려요. 잡아서 끌어 옮기고, 두 번 누르면 반응해요`);
     picker.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === c.id)));
-    if (user) { say(c.hello); push({ event: 'character_select', character: c.id }); if (changed) mark('character'); }
+    if (user) { say(c.hello); sfx('gesture'); push({ event: 'character_select', character: c.id }); if (changed) mark('character'); }
     render();
   }
 
-  /* ── 펫: 스프라이트 애니메이션, 잡아서 끌기, 떨어지기, 두 번 클릭 반응 ── */
-  const desk = $('#desk'), pet = $('#pet'), sprite = $('#sprite');
+  /* ── 펫: 걷기, 우클릭으로 책갈피 위에 올라가기, 잡아서 끌기, 떨어지기, 두 번 클릭 반응 ── */
+  const desk = $('#desk'), pet = $('#pet'), sprite = $('#sprite'), perch = $('#perch');
   const SIZE = 96, FLOOR_GAP = 38;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pos = { x: 0, y: 0 }, anim = null, mode = '';
+  let pos = { x: 0, y: 0 }, anim = null, mode = '', perched = false, walking = false, busy = false, facing = 1, walkTarget = 0, nextWalk = 0, lastT = 0;
   const floorY = () => desk.clientHeight - FLOOR_GAP - SIZE;
-  function place() { pet.style.transform = `translate(${pos.x}px,${pos.y}px)`; placeBubble(); }
+  const shelfOpen = () => $('#shelf').classList.contains('open');
+  function place() { pet.style.transform = `translate(${pos.x}px,${pos.y}px)`; pet.classList.toggle('left', facing < 0); placeBubble(); }
   function placeBubble() {
     const b = $('#bubble'); if (!b) return;
     const bw = b.offsetWidth || 200, bh = b.offsetHeight || 48;
-    const left = Math.max(8, Math.min(desk.clientWidth - bw - 8, pos.x + SIZE / 2 - bw + 24));
-    const top = Math.max(8, pos.y - bh - 6);
-    b.style.left = left + 'px'; b.style.top = top + 'px';
+    if (perched) { b.style.left = Math.max(8, desk.clientWidth - bw - 88) + 'px'; b.style.top = '16px'; return; }
+    b.style.left = Math.max(8, Math.min(desk.clientWidth - bw - 8, pos.x + SIZE / 2 - bw + 24)) + 'px';
+    b.style.top = Math.max(8, pos.y - bh - 6) + 'px';
   }
   function play(name, onEnd) {
     const [n, fps] = SPRITE[char.id][name] || SPRITE[char.id].idle;
@@ -416,9 +509,9 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
     if (n > 1 && !reduce) {
       anim = sprite.animate([{ backgroundPositionX: '0px' }, { backgroundPositionX: -SIZE * n + 'px' }],
         { duration: (n / fps) * 1000, iterations: name === 'react' ? 1 : Infinity, easing: `steps(${n})` });
-      if (name === 'react') anim.onfinish = () => (onEnd ? onEnd() : play('idle'));
+      if (name === 'react') anim.onfinish = () => { busy = false; onEnd ? onEnd() : play('idle'); };
     } else if (name === 'react') {
-      setTimeout(() => (onEnd ? onEnd() : play('idle')), 700);
+      setTimeout(() => { busy = false; onEnd ? onEnd() : play('idle'); }, 700);
     }
   }
   function burst(symbol) {
@@ -426,8 +519,32 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
     f.style.left = pos.x + SIZE / 2 - 14 + 'px'; f.style.top = pos.y - 10 + 'px';
     desk.append(f); setTimeout(() => f.remove(), 1000);
   }
+  function react(line, soundEvent, after) {
+    walking = false; busy = true; play('react', after); if (line) say(line, 3500); if (soundEvent) sfx(soundEvent);
+  }
+  // 바닥을 걸어 다닌다. 잡혀 있거나, 책갈피 위에 있거나, 반응 중이면 쉰다.
+  function tick(t) {
+    const dt = Math.min(64, t - (lastT || t)); lastT = t;
+    if (!perched && !press?.moved && !busy && !falling && !reduce && !document.hidden) {
+      if (walking) {
+        const dir = Math.sign(walkTarget - pos.x);
+        pos.x += dir * 0.045 * dt; facing = dir || facing;
+        if ((dir > 0 && pos.x >= walkTarget) || (dir < 0 && pos.x <= walkTarget)) {
+          pos.x = walkTarget; walking = false; play('idle'); nextWalk = t + 2500 + Math.random() * 3500;
+          if (pos.x <= 1 || pos.x >= desk.clientWidth - SIZE - 1) sfx('wall', 0.35);
+        }
+        place();
+      } else if (t > nextWalk && nextWalk) {
+        const maxX = desk.clientWidth - SIZE;
+        walkTarget = Math.round(Math.random() < 0.15 ? (Math.random() < 0.5 ? 0 : maxX) : 20 + Math.random() * (maxX - 40));
+        if (Math.abs(walkTarget - pos.x) > 30) { walking = true; play('walk'); } else nextWalk = t + 2000;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  let falling = false;
   function fall() {
-    const target = floorY();
+    const target = floorY(); falling = true;
     if (reduce) { pos.y = target; place(); return land(); }
     let v = 0;
     const step = () => {
@@ -437,11 +554,28 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
     requestAnimationFrame(step);
   }
   function land() {
-    play('react');
-    say(LINES[char.id].land, 3500);
+    falling = false;
+    react(LINES[char.id].land, 'land', () => { play('idle'); nextWalk = performance.now() + 3000; });
     mark('drag');
   }
-  let press = null;
+  // 우클릭: 펫이 책갈피 위로 올라가고 책갈피가 펼쳐진다. 다시 우클릭하면 내려온다.
+  function goPerch() {
+    perched = true; walking = false;
+    pet.hidden = true; perch.classList.add('on');
+    $('#shelf').classList.add('open');
+    sfx('bookmark'); say(LINES[char.id].perch, 3500);
+    mark('open'); render();
+  }
+  function leavePerch() {
+    perched = false; perch.classList.remove('on'); $('#shelf').classList.remove('open');
+    pos = { x: desk.clientWidth - SIZE - 6, y: floorY() - 120 }; facing = -1; pet.hidden = false; place(); fall();
+  }
+  const togglePerch = () => (perched ? leavePerch() : goPerch());
+  pet.addEventListener('contextmenu', (e) => { e.preventDefault(); togglePerch(); });
+  perch.addEventListener('contextmenu', (e) => { e.preventDefault(); togglePerch(); });
+  perch.addEventListener('click', togglePerch);
+
+  let press = null, clickT = 0;
   pet.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
     pet.setPointerCapture(e.pointerId);
@@ -450,7 +584,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   pet.addEventListener('pointermove', (e) => {
     if (!press || press.id !== e.pointerId) return;
     if (!press.moved && Math.hypot(e.clientX - press.sx, e.clientY - press.sy) < 6) return;
-    if (!press.moved) { press.moved = true; pet.classList.add('dragging'); play('dragged'); say(LINES[char.id].grab, 2500); }
+    if (!press.moved) { press.moved = true; walking = false; busy = false; pet.classList.add('dragging'); play('dragged'); say(LINES[char.id].grab, 2500); }
     pos.x = Math.max(0, Math.min(desk.clientWidth - SIZE, e.clientX - press.ox));
     pos.y = Math.max(0, Math.min(floorY(), e.clientY - press.oy));
     place();
@@ -463,32 +597,28 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
   };
   pet.addEventListener('pointerup', release);
   pet.addEventListener('pointercancel', release);
-  pet.addEventListener('dblclick', () => {
-    play('react'); burst(LINES[char.id].fx); say(LINES[char.id].trick, 3500);
-  });
-  function resetPet() { pos = { x: desk.clientWidth - SIZE - 6, y: floorY() }; place(); }
-  addEventListener('resize', () => { pos.x = Math.min(pos.x, desk.clientWidth - SIZE); pos.y = Math.min(pos.y, floorY()); place(); });
-
-  const note = $('#note'), text = $('#noteText'), chips = $('#chips'), stickers = $('#stickers');
-  // 한 번 클릭은 책갈피 열기, 두 번 클릭은 반응이라 한 번 클릭은 잠깐 기다렸다 실행한다
-  let clickT = 0;
-  function toggleShelf() {
-    const open = $('#shelf').classList.toggle('open');
-    if (open) { mark('open'); say(done.has('write') ? '메모 탭을 누르면 다시 열려요.' : '+ 를 눌러 새 메모를 써 보세요.'); }
-  }
-  $('#pet').addEventListener('click', (e) => {
+  // 한 번 클릭: 휴대폰·키보드에서는 책갈피 열기, 마우스에서는 우클릭 안내. 두 번 클릭: 특기 반응.
+  pet.addEventListener('click', (e) => {
     if (pet.dataset.justDragged) return;
     clearTimeout(clickT);
     if (e.detail >= 2) return;
-    if (e.detail === 0) return toggleShelf();   // 키보드(Enter·Space)
-    clickT = setTimeout(toggleShelf, 260);
+    if (e.detail === 0 || e.pointerType === 'touch' || matchMedia('(hover: none)').matches) return togglePerch();
+    clickT = setTimeout(() => say(`마우스 오른쪽 버튼으로 누르면 책갈피 위로 올라가요!`, 3000), 260);
   });
-  function openNote(sample) {
-    note.classList.add('open'); text.value = sample || ''; stickers.innerHTML = ''; updateChips(); text.focus({ preventScroll: true });
+  pet.addEventListener('dblclick', () => { clearTimeout(clickT); react(LINES[char.id].trick, 'gesture'); burst(LINES[char.id].fx); });
+  function resetPet() { perched = false; perch.classList.remove('on'); pet.hidden = false; pos = { x: desk.clientWidth - SIZE - 6, y: floorY() }; facing = -1; place(); play('idle'); nextWalk = performance.now() + 2500; }
+  addEventListener('resize', () => { pos.x = Math.min(pos.x, desk.clientWidth - SIZE); pos.y = Math.min(pos.y, floorY()); place(); });
+
+  /* ── 메모 ── */
+  const note = $('#note'), text = $('#noteText'), chips = $('#chips'), stickers = $('#stickers'), photo = $('#notePhoto');
+  function openNote(sample, img) {
+    note.classList.add('open'); text.value = sample || ''; stickers.innerHTML = ''; photo.innerHTML = ''; photo.classList.toggle('on', !!img);
+    if (img) { const im = document.createElement('img'); im.src = img; im.alt = '건네받은 사진'; photo.append(im); }
+    updateChips(); text.focus({ preventScroll: true });
     $('#pal').classList.remove('open');
   }
   $('#newBtn').addEventListener('click', () => openNote(''));
-  $('#shelf').addEventListener('click', (e) => { const t = e.target.closest('.tab[data-sample]'); if (t) openNote(t.dataset.sample); });
+  $('#shelf').addEventListener('click', (e) => { const t = e.target.closest('.tab[data-sample]'); if (t) openNote(t.dataset.sample, t.dataset.img); });
   function updateChips() {
     const P = window.MemoParse;
     events = P ? P.parseEvents(text.value, new Date()) : [];
@@ -517,35 +647,87 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
     s.style.transform = `rotate(${Math.round(Math.random() * 30 - 15)}deg)`;
     stickers.append(s); $('#pal').classList.remove('open'); mark('sticker');
   });
+  function addTab(title, body, img) {
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.className = 'tab fresh'; tab.style.setProperty('--tc', THEME[char.id].t[0]);
+    tab.dataset.sample = body; if (img) tab.dataset.img = img; tab.textContent = title;
+    $('#newBtn').after(tab);
+  }
   function fold() {
     const body = text.value.trim();
-    if (!body) { note.classList.remove('open'); return; }
-    const title = (events[0]?.title || body.split('\n')[0]).slice(0, 12);
-    const tab = document.createElement('button');
-    tab.type = 'button'; tab.className = 'tab fresh'; tab.style.setProperty('--tc', '#fff3c6');
-    tab.dataset.sample = body; tab.textContent = title;
-    $('#newBtn').after(tab);
-    note.classList.remove('open'); $('#shelf').classList.add('open');
+    const img = photo.querySelector('img')?.src;
+    if (!body && !img) { note.classList.remove('open'); return; }
+    const title = (events[0]?.title || body.split('\n')[0] || '사진 메모').slice(0, 12);
+    addTab(title, body, img);
+    note.classList.remove('open');
+    if (!perched) goPerch(); else $('#shelf').classList.add('open');
     say(events.length ? char.say(window.MemoParse.fmtWhen(events[0].at), events[0].title) : `"${title}" 메모를 책갈피에 접어 뒀어요.`, 6000);
     mark('fold');
   }
   $('#foldBtn').addEventListener('click', fold);
+
+  /* ── 펫에게 건네기: 글·사진을 끌어 놓거나, 펫 위에서 붙여넣기 ── */
+  function receive({ text: t, img, poster }) {
+    const body = (t || '').trim();
+    if (!body && !img) return;
+    if (perched) leavePerch();
+    react(LINES[char.id].get, 'receive', () => play('idle'));
+    setTimeout(() => {
+      openNote(poster ? `[포스터] ${body}` : body, img);
+      if (poster) say('앱에서는 AI가 사진 속 날짜를 읽어 알람을 맞춰요. 여기선 미리 읽어 둔 글로 보여 드려요.', 5500);
+      if (events.length) mark('alarm'); if (body) mark('write');
+    }, 500);
+    mark('give');
+  }
+  for (const el of document.querySelectorAll('.give')) {
+    el.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', el.dataset.text);
+      if (el.id === 'givePoster') e.dataTransfer.setData('application/x-peekit-poster', el.querySelector('img').src);
+    });
+    // 휴대폰처럼 끌기가 어려운 기기에서는 눌러도 건네진다
+    el.addEventListener('click', () => receive({ text: el.dataset.text, img: el.id === 'givePoster' ? el.querySelector('img').src : '', poster: el.id === 'givePoster' }));
+  }
+  let dragDepth = 0;
+  desk.addEventListener('dragenter', (e) => { e.preventDefault(); if (dragDepth++ === 0) { desk.classList.add('dropping'); pet.classList.add('receiving'); say('여기 놓아 주세요!', 2000); } });
+  desk.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  desk.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; desk.classList.remove('dropping'); pet.classList.remove('receiving'); } });
+  desk.addEventListener('drop', (e) => {
+    e.preventDefault(); dragDepth = 0; desk.classList.remove('dropping'); pet.classList.remove('receiving');
+    const poster = e.dataTransfer.getData('application/x-peekit-poster');
+    const file = [...(e.dataTransfer.files || [])].find((f) => f.type.startsWith('image/'));
+    const t = e.dataTransfer.getData('text/plain');
+    if (file) receive({ text: '', img: URL.createObjectURL(file) });
+    else receive({ text: t, img: poster, poster: !!poster });
+  });
+  let overDesk = false;
+  desk.addEventListener('pointerenter', () => { overDesk = true; });
+  desk.addEventListener('pointerleave', () => { overDesk = false; });
+  document.addEventListener('paste', (e) => {
+    if (!overDesk || document.activeElement === text) return;
+    const file = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith('image/'));
+    const t = e.clipboardData?.getData('text/plain');
+    if (!file && !t) return;
+    e.preventDefault();
+    receive({ text: t || '', img: file ? URL.createObjectURL(file) : '' });
+  });
+
   $('#resetBtn').addEventListener('click', () => {
     done.clear(); started = false; note.classList.remove('open'); $('#shelf').classList.remove('open');
     document.querySelectorAll('#shelf .tab.fresh').forEach((t) => t.remove());
     char = null; setChar(CH[0], false); resetPet(); say(CH[0].hello);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#pal').classList.remove('open'); });
-  $('#noteHint').textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘+Enter로 접기' : 'Ctrl+Enter로 접기';
+  $('#noteHint').textContent = `${mod}+Enter로 접기`;
   char = null; setChar(CH[0], false); resetPet();
+  requestAnimationFrame(tick);
   setTimeout(() => say(char.hello), 900);
 
   /* ── 다운로드: 내 OS 표시와 클릭 기록 ── */
   const ua = navigator.userAgent;
   const myOs = /Windows/.test(ua) ? 'windows' : /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : '';
-  if (myOs === 'windows') $('.dl[data-kind="setup"]').classList.add('rec');
-  if (myOs === 'mac') document.querySelectorAll('.dl[data-os="mac"]').forEach((a) => a.classList.add('rec'));
-  if (myOs) $('#heroDl').textContent = (myOs === 'mac' ? 'Mac' : 'Windows') + '용 무료 다운로드';
+  if (myOs === 'windows') { $('.dl[data-kind="setup"]').classList.add('rec'); $('#heroWin').classList.add('primary'); }
+  else if (myOs === 'mac') { document.querySelectorAll('.dl[data-os="mac"]').forEach((a) => a.classList.add('rec')); $('#heroMac').classList.add('primary'); }
+  else $('#heroTry').classList.add('primary');
 
   // GTM 태그가 GA4로 보낼 시간을 준 뒤 이동한다 (바로 이동하면 기록이 빠질 수 있음)
   function trackThenGo(a, data) {
@@ -559,7 +741,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 20px}
       setTimeout(go, 2000);
     });
   }
-  document.querySelectorAll('[data-os]').forEach((a) => trackThenGo(a, () => ({ event: 'peekit_download', os: a.dataset.os, kind: a.dataset.kind, version: '0.3.3' })));
+  document.querySelectorAll('[data-os]').forEach((a) => trackThenGo(a, () => ({ event: 'peekit_download', os: a.dataset.os, kind: a.dataset.kind, version: '0.3.3', place: a.id === 'heroWin' ? 'hero' : 'download' })));
   document.querySelectorAll('[data-track="preview_open"]').forEach((a) => trackThenGo(a, () => ({ event: 'preview_open' })));
 }
 </script>
